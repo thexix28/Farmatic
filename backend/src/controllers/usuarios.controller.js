@@ -39,8 +39,11 @@ export const getEmployee = async(req, res)=>
 export const crearUsuario = async(req, res)=>
 {
     try {
-        
-        const {nombre, apellido,  correo, clave} = req.body;
+        let {nombre, apellido,  correo, clave} = req.body;
+        nombre = nombre.trim();
+        apellido = apellido.trim();
+        correo = correo.trim();
+        clave = clave.trim();
         const errores = await validarNuevoUsuario(nombre, apellido, correo, clave);
         if(errores.length > 0)
         {
