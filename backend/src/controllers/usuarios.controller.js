@@ -1,4 +1,5 @@
 import {pool} from "../db.js";
+import { validarNuevoUsuario } from "../validaciones/usuarios/insertar.js";
 
 
 export const obtenerProductos = async(req, res)=>
@@ -38,17 +39,24 @@ export const getEmployee = async(req, res)=>
 export const crearUsuario = async(req, res)=>
 {
     try {
-        const {nombre, correo, clave, fk_rol} = req.body;
-        await pool.query("INSERT INTO usuarios (nombre, correo, clave, fk_rol) VALUES (?, ?, ?, ?)", [nombre, correo, clave, fk_rol]);
+        
+        const {nombre, apellido,  correo, clave} = req.body;
+        const errores = await validarNuevoUsuario(nombre, apellido, correo, clave);
+        if(errores.length > 0)
+        {
+            return res.status(400).json({errores: errores});
+        }
+        await pool.query("INSERT INTO usuarios (nombre, apellido, correo, clave, fk_rol) VALUES (?, ?, ?, ?, ?)", [nombre, apellido, correo, clave, 2]);
         res.status(201).json({
             msg :  "se ha insertado el usuario con éxito",
-        })
+        });
         
-    } catch (error) {
+    } 
+    catch (error) {
 
         res.status(500).json({
             msg :  "ocurrio un error, intentelo mas tarde",
-            mensaje_error: error 
+            mensaje_error: error
         })
     }
 }

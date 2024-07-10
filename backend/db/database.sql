@@ -12,7 +12,7 @@ CREATE TABLE usuarios
 	pk_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100),
     apellido VARCHAR(100),
-    correo VARCHAR(100),
+    correo VARCHAR(100) UNIQUE,
     clave VARCHAR(100),
     fk_rol INT NOT NULL,
     FOREIGN KEY (fk_rol) REFERENCES roles (pk_rol)
@@ -67,6 +67,6 @@ CREATE TABLE producto_pedido
     FOREIGN KEY(fk_pedido) REFERENCES pedidos(pk_pedido)
 );
 
-INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'), ('Chucherías');
+INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'), ('Comida'), ('Bebidas');
 INSERT INTO roles (rol) VALUES ('Administrador'), ('Cliente');
 INSERT INTO estados (estado) VALUES ('En proceso'), ('Entregado'), ('Cancelado');
