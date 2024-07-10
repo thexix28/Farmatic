@@ -3,6 +3,10 @@ import { pool } from "../../db.js";
 
 export const validarNuevoUsuario = async (nombre, apellido, correo, clave)=>
 {
+    nombre = nombre.trim();
+    apellido = apellido.trim();
+    correo = correo.trim();
+    clave = clave.trim();
     const errores = [];
     let regex;
     //VALIDACIONES PARA EL EMAIL
