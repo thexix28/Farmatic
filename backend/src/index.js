@@ -1,6 +1,7 @@
 console.log("hello world");
 import express from 'express';
-import  employeesRoutes  from "./routes/usuarios.routes.js";
+import  usuariosRoutes  from "./routes/usuarios.routes.js";
+import  productosRoutes  from "./routes/productos.routes.js";
 import './config.js'
 import { PORT } from './config.js';
 
@@ -8,5 +9,7 @@ const app = express();
 app.use(express.json());
 app.listen(PORT);
 
-app.use(employeesRoutes);
+app.use(usuariosRoutes);
+app.use(productosRoutes);
+
 

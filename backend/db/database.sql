@@ -4,16 +4,16 @@ USE farmacia;
 CREATE TABLE roles
 (
 	pk_rol INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    rol VARCHAR(100)
+    rol VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE usuarios
 (
 	pk_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100),
-    apellido VARCHAR(100),
-    correo VARCHAR(100) UNIQUE,
-    clave VARCHAR(100),
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    correo VARCHAR(100) NOT NULL UNIQUE,
+    clave VARCHAR(100) NOT NULL,
     fk_rol INT NOT NULL,
     FOREIGN KEY (fk_rol) REFERENCES roles (pk_rol)
 );
@@ -21,7 +21,7 @@ CREATE TABLE usuarios
 CREATE TABLE estados
 (
 	pk_estado INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    estado VARCHAR(30)
+    estado VARCHAR(30) NOT NULL
 );
 
 CREATE TABLE pagos
@@ -33,16 +33,17 @@ CREATE TABLE pagos
 CREATE TABLE categorias 
 (
 	pk_categoria INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    categoria VARCHAR(100)
+    categoria VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE productos
 (
 	pk_producto INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100),
+    nombre VARCHAR(100) NOT NULL,
     cantidad INT NOT NULL,
-    precio DECIMAL(10,2),
+    precio DECIMAL(10,2) NOT NULL,
     fk_categoria INT NOT NULL,
+    imagen VARCHAR(100) NOT NULL,
     FOREIGN KEY(fk_categoria) REFERENCES categorias (pk_categoria)
 );
 
@@ -52,8 +53,8 @@ CREATE TABLE pedidos
     fk_cliente INT NOT NULL,
     fk_estado INT NOT NULL,
     fk_pago INT NOT NULL,
-    direccion TEXT,
-    monto DECIMAL(10, 2),
+    direccion TEXT NOT NULL,
+    monto DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY (fk_cliente) REFERENCES usuarios(pk_usuario),
     FOREIGN KEY (fk_estado) REFERENCES estados(pk_estado),
     FOREIGN KEY (fk_pago) REFERENCES pagos(pk_pago)
@@ -72,9 +73,9 @@ INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'),
 INSERT INTO roles (rol) VALUES ('Administrador'), ('Cliente');
 INSERT INTO estados (estado) VALUES ('En proceso'), ('Entregado'), ('Cancelado');
 
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Atamel", 10, 5.99, 2);
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Chocolate", 50, 1.99, 3);
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Coca-cola", 25, 2.99, 4);
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Pasta Colgate", 15, 3.25, 1);
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Atamel", 10, 5.99, 2, 'ProductoCarrusel3.png');
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Chocolate", 50, 1.99, 3, 'productoCarrusel1.jpg');
+/*INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Coca-cola", 25, 2.99, 4);
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Pasta Colgate", 15, 3.25, 1);*/
 
 

@@ -2,16 +2,6 @@ import {pool} from "../db.js";
 import { validarNuevoUsuario } from "../validaciones/usuarios/insertar.js";
 
 
-export const obtenerProductos = async(req, res)=>
-{
-    try {
-        const [rows] = await pool.query("SELECT * FROM employees AS empleado JOIN roles AS rol ON empleado.rol_id = rol.id");
-        res.status(200).json(rows);
-        
-    } catch (error) {
-        res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error})
-    }
-}
 
 export const getEmployee = async(req, res)=>
 {
