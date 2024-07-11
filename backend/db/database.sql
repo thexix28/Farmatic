@@ -40,6 +40,7 @@ CREATE TABLE productos
 (
 	pk_producto INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100),
+    cantidad INT NOT NULL,
     precio DECIMAL(10,2),
     fk_categoria INT NOT NULL,
     FOREIGN KEY(fk_categoria) REFERENCES categorias (pk_categoria)
@@ -70,3 +71,10 @@ CREATE TABLE producto_pedido
 INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'), ('Comida'), ('Bebidas');
 INSERT INTO roles (rol) VALUES ('Administrador'), ('Cliente');
 INSERT INTO estados (estado) VALUES ('En proceso'), ('Entregado'), ('Cancelado');
+
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Atamel", 10, 5.99, 2);
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Chocolate", 50, 1.99, 3);
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Coca-cola", 25, 2.99, 4);
+INSERT INTO productos (nombre, cantidad, precio, fk_categoria) VALUES ("Pasta Colgate", 15, 3.25, 1);
+
+
