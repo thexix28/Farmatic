@@ -36,11 +36,26 @@ export const obtenerProducto = async(req, res)=>
     }
 }
 
-export const obtenerPorNombre = async(req, res)=>
+export const buscarProducto = async(req, res)=>
     {
         try {
+            const filtros = [];
             const nombre = req.body.nombre;
-            const [rows] =  await pool.query("SELECT * FROM productos WHERE nombre LIKE ?", [`%${nombre}%`]);
+            const fk_categoria = req.body.fk_categoria;
+            let consulta = "SELECT * FROM productos";
+            if(nombre)
+            {
+                consulta = consulta.includes("WHERE") ? consulta += ` AND nombre LIKE ?` : consulta += " WHERE nombre LIKE ?";
+                filtros.push(`%${nombre}%`);
+            }
+
+            if(fk_categoria)
+            {
+                consulta = consulta.includes("WHERE") ? consulta += ` AND fk_categoria = ?` : consulta += " WHERE fk_categoria = ?";
+                filtros.push(fk_categoria);
+            }
+
+            const [rows] =  await pool.query(consulta, filtros);
     
             if(rows.length <= 0)
             {
