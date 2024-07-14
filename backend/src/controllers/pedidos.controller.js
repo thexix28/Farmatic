@@ -1,0 +1,87 @@
+import {pool} from "../db.js";
+import { autenticado } from "../validaciones/usuarios/insertar.js";
+
+
+export const obtenerPedidos = async(req, res)=>
+{
+    try {
+        const [rows] = await pool.query("SELECT * FROM pedidos");
+        res.status(200).json(rows);
+        
+    } catch (error) {
+        res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error})
+    }
+}
+
+export const crearPedido = async(req, res)=>
+{
+    try {
+
+        const pk_usuario = autenticado(req, res);
+        if(!pk_usuario) return;
+        const {productos, codigo_referencia, direccion} = req.body
+        const monto = await calcularMonto(productos);
+        const pago = await crearPago(codigo_referencia, res);
+        if(!pago) return;
+        //console.log(pago);
+        let  fecha = new Date();
+        const ano = fecha.getFullYear();
+        const dia = fecha.getDate();
+        const mes = fecha.getMonth() + 1;
+
+        fecha = `${ano}-${mes}-${dia}`;
+        await pool.query("INSERT INTO pedidos (fk_cliente, fk_pago, direccion, monto, fecha) VALUES(?, ?, ?, ?, ?)", [pk_usuario, pago, direccion, monto, fecha]);
+
+        //console.log("he llegado hasta aqwui");
+        res.json({mensaje: "se creo el pedido con exito"});
+
+    } 
+    
+    catch (error) {
+        //console.log("estoy en ele rro");
+        //console.log(error);
+        res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error});    
+    }
+}
+
+
+const calcularMonto = async(productos)=>
+{
+    let monto = 0;
+    
+    //precios.forEach()
+
+    return monto;
+}
+
+const crearPago = async(codigo, res)=>
+{
+    try {
+        //console.log("en crear pago");
+        //CHEQUEAR QUE EL CODIGO DE REFERENCIA NO ESTE REGISTRADO
+        const [rows] = await pool.query("SELECT * FROM pagos WHERE codigo_referencia = ?", [codigo]);
+        if(rows.length > 0)
+        {
+           
+            console.log("se encontro un pago ya registrado con ese codigo");
+            res.status(400).json({errores: [{
+                codigo_referencia:"ese codigo de referencia ya ha sido registrado"
+            }]});
+
+            return false;
+        }
+        await pool.query("INSERT INTO pagos (codigo_referencia) VALUES (?)", [codigo]);
+        const [[{ pk_pago }]] = await pool.query("SELECT LAST_INSERT_ID() AS pk_pago");
+        return pk_pago;
+    } catch (error) {
+        res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error})
+    }
+}
+
+//REGISTRA TODOS LOS PRODUCTOS QUE FORMAN PARTE DEL PEDIDO EN LA TABLA PIVOTE PRODUCTO_PEDIDO
+const registrarProductos = async(productos, pk_pedido)=>
+{
+    productos.forEach(async(producto)=>{
+        await pool.query("INSERT INTO producto_pedido (fk_producto, fk_pedido)", [producto, pk_pedido])
+    })
+}

@@ -51,8 +51,9 @@ CREATE TABLE pedidos
 (
 	pk_pedido INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     fk_cliente INT NOT NULL,
-    fk_estado INT NOT NULL,
+    fk_estado INT NOT NULL DEFAULT 1,
     fk_pago INT NOT NULL,
+    fecha DATE NOT NULL,
     direccion TEXT NOT NULL,
     monto DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY (fk_cliente) REFERENCES usuarios(pk_usuario),
@@ -65,17 +66,21 @@ CREATE TABLE producto_pedido
 	pk_producto_pedido INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     fk_producto INT NOT NULL,
     fk_pedido INT NOT NULL,
+    cantidad_producto INT NOT NULL DEFAULT 1,
     FOREIGN KEY (fk_producto) REFERENCES productos (pk_producto),
     FOREIGN KEY(fk_pedido) REFERENCES pedidos(pk_pedido)
 );
 
 INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'), ('Comida'), ('Bebidas');
 INSERT INTO roles (rol) VALUES ('Administrador'), ('Cliente');
-INSERT INTO estados (estado) VALUES ('En proceso'), ('Entregado'), ('Cancelado');
+INSERT INTO estados (estado) VALUES ('Pendiente'), ('Entregado');
 
 INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Atamel", 10, 5.99, 2, 'ProductoCarrusel3.png');
 INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Chocolate", 50, 1.99, 3, 'productoCarrusel1.jpg');
 /*INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Coca-cola", 25, 2.99, 4);
 INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Pasta Colgate", 15, 3.25, 1);*/
+
+
+
 
 

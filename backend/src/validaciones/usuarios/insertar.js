@@ -1,5 +1,6 @@
 
 import { pool } from "../../db.js";
+import jwt from 'jsonwebtoken';
 
 export const validarNuevoUsuario = async (nombre, apellido, correo, clave)=>
 {
@@ -37,4 +38,29 @@ export const validarNuevoUsuario = async (nombre, apellido, correo, clave)=>
             errores.push({clave: "Debe contener al menos 4 caracteres"});
         }
         return errores;
+}
+
+export const autenticado = (req, res)=>
+{
+    const cookie = req.cookies['jwt'];
+      
+    if(!cookie)
+    {
+        res.status(401).json({
+            mensaje:"el usuario no se encuentra autenticado"
+        });
+        
+        return false;
+    }
+    const autenticado = jwt.verify(cookie, "secret");
+    
+    if(!autenticado)
+    {
+        res.status(401).json({
+            mensaje:"el usuario no se encuentra autenticado"
+        });
+        return false;
+    }
+
+    return autenticado._id;
 }
