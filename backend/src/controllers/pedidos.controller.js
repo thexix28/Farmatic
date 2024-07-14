@@ -48,10 +48,24 @@ export const crearPedido = async(req, res)=>
 const calcularMonto = async(productos)=>
 {
     let monto = 0;
-    
-    //precios.forEach()
 
-    return monto;
+    // Utiliza una función asíncrona y Promise.all() para esperar a que todas las consultas se completen
+    const calcularMonto = async () => {
+      const promises = productos.map(async (producto) => {
+        const { cantidad, pk_producto } = producto;
+        const [rows] = await pool.query("SELECT precio FROM productos WHERE pk_producto = ? LIMIT 1", [pk_producto]);
+        return rows[0].precio * cantidad;
+      });
+    
+      const montosParciales = await Promise.all(promises);
+      return montosParciales.reduce((total, monto) => total + monto, 0);
+    };
+    
+    const totalMonto = await calcularMonto();
+    console.log(`monto: ${totalMonto}`);
+    
+    return totalMonto;
+    
 }
 
 const crearPago = async(codigo, res)=>
