@@ -36,7 +36,8 @@
 </template>
 
 <script>
-import { mapActions } from 'vuex';
+//import { mapActions } from 'vuex';
+import axios from 'axios';
 
 export default {
   data() {
@@ -48,15 +49,23 @@ export default {
     };
   },
   methods: {
-    ...mapActions('auth', ['register']),
+    //...mapActions('autenticacion', ['register']),
     async handleSubmit() {
-      try {
+      /*try {
         await this.register({ nombre: this.nombre, apellido: this.apellido, correo: this.correo, clave: this.clave });
         alert('Registro exitoso, ahora puedes iniciar sesión.');
         this.$router.push('/login');
       } catch (error) {
         alert(error.message);
-      }
+      }*/
+
+      try {
+      const { data } = await axios.post('http://localhost:3000/api/usuarios', { nombre: this.nombre, apellido: this.apellido, correo: this.correo, clave: this.clave });
+      console.log(data)
+      // Aquí puedes manejar el registro exitoso, por ejemplo, redirigiendo al usuario a la página de inicio de sesión
+    } catch (error) {
+      throw new Error('Error en el registro: ' + error.response.data.mensaje);
+    }
     },
   },
 };

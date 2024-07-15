@@ -13,7 +13,8 @@ const getters = {
 const actions = {
   async register({ commit }, { nombre, apellido, correo, clave }) {
     try {
-      await axios.post('/api/usuarios/crear', { nombre, apellido, correo, clave });
+      const respuesta = await axios.post('http://localhost:3000/api/usuarios', { nombre, apellido, correo, clave });
+      console.log(respuesta.data)
       // Aquí puedes manejar el registro exitoso, por ejemplo, redirigiendo al usuario a la página de inicio de sesión
     } catch (error) {
       throw new Error('Error en el registro: ' + error.response.data.mensaje);

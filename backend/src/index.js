@@ -15,7 +15,7 @@ app.listen(PORT);
 app.use(cookieParser());
 app.use(cors({
     credentials:true,
-    origin : ['https://localhost:8080']
+    origin : ['http://192.168.6.103:8081']
 }))
 app.use(usuariosRoutes);
 app.use(productosRoutes);
