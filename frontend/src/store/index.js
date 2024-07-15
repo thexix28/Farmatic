@@ -1,17 +1,12 @@
-// import Vue from 'vue';
-// import Vuex from 'vuex';
-// import auth from './modules/auth';
-// import products from './modules/products';
-// import cart from './modules/cart';
-// import user from './modules/user';
+import { createStore } from 'vuex';
+import carro from './modules/carro'; // Importa el módulo del carrito
 
-// Vue.use(Vuex);
+const store = createStore({
+  modules: {
+    carro, // Registra el módulo del carrito
+    auth,
 
-// export default new Vuex.Store({
-//   modules: {
-//     auth,
-//     products,
-//     cart,
-//     user
-//   }
-// });
+  }
+});
+
+export default store;

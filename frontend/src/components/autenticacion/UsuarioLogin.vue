@@ -7,17 +7,17 @@
           <legend>Iniciar Sesión</legend>
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-envelope" class="px-2"/>
-            <label class="mb-1" for="username">Correo Electrónico</label>
-            <input v-model="username" type="email" required class="form-control" id="username" placeholder="Ingrese su correo">
+            <label class="mb-1" for="correo">Correo Electrónico</label>
+            <input v-model="correo" type="email" required class="form-control" id="correo" placeholder="Ingrese su correo">
           </div>
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-lock" class="px-2" />
-            <label class="mb-1" for="password">Contraseña</label>
-            <input v-model="password" required  type="password" class="form-control" id="password" placeholder="Ingrese su contraseña">
+            <label class="mb-1" for="clave">Contraseña</label>
+            <input v-model="clave" required type="password" class="form-control" id="clave" placeholder="Ingrese su contraseña">
           </div>
           <div class="form-group mt-4">
-         <p>¿No tienes cuenta? <router-link to="/registro">Registrate</router-link> </p>
-         <p>¿Olvidaste la contreseña? <router-link to="./UsuarioRegistro.vue">Reestablecer</router-link> </p>
+            <p>¿No tienes cuenta? <router-link to="/registro">Registrate</router-link> </p>
+            <p>¿Olvidaste la contraseña? <router-link to="./UsuarioRegistro.vue">Reestablecer</router-link> </p>
           </div>
           <button type="submit" class="btn form-control mt-3 btn-primary">Iniciar Sesión</button>
         </form>
@@ -27,23 +27,26 @@
 </template>
 
 <script>
+import { mapActions } from 'vuex';
+
 export default {
   data() {
     return {
-      username: '',
-      password: ''
+      correo: '',
+      clave: ''
     };
   },
   methods: {
-    handleSubmit() {
-      // Lógica para manejar el inicio de sesión
-      console.log('Iniciar sesión con:', this.username, this.password);
-      // Puedes agregar aquí la lógica para autenticar al usuario usando Vuex o axios
+    ...mapActions('auth', ['login']),
+    async handleSubmit() {
+      try {
+        await this.login({ correo: this.correo, clave: this.clave });
+        alert('Inicio de sesión exitoso.');
+        this.$router.push('/');
+      } catch (error) {
+        alert(error.message);
+      }
     }
   }
 };
 </script>
-
-<style>
-/* Estilos específicos para el componente de login si es necesario */
-</style>

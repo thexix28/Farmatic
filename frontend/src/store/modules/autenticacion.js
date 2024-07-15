@@ -1,61 +1,55 @@
-// const state = {
-//     token: localStorage.getItem('token') || '',
-//     user: {}
-//   };
-  
-//   const mutations = {
-//     auth_success(state, token) {
-//       state.token = token;
-//     },
-//     auth_error(state) {
-//       state.token = '';
-//     },
-//     logout(state) {
-//       state.token = '';
-//       state.user = {};
-//     },
-//     set_user(state, user) {
-//       state.user = user;
-//     }
-//   };
-  
-//   const actions = {
-//     async login({ commit }, user) {
-//       try {
-//         const response = await axios.post('http://localhost:3000/api/auth/login', user);
-//         const token = response.data.token;
-//         localStorage.setItem('token', token);
-//         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-//         commit('auth_success', token);
-//         commit('set_user', response.data.user);
-//       } catch (err) {
-//         commit('auth_error');
-//         localStorage.removeItem('token');
-//       }
-//     },
-//     async register({ commit }, user) {
-//       try {
-//         await axios.post('http://localhost:3000/api/auth/register', user);
-//       } catch (err) {
-//         commit('auth_error');
-//       }
-//     },
-//     logout({ commit }) {
-//       commit('logout');
-//       localStorage.removeItem('token');
-//       delete axios.defaults.headers.common['Authorization'];
-//     }
-//   };
-  
-//   const getters = {
-//     isLoggedIn: state => !!state.token,
-//     user: state => state.user
-//   };
-  
-//   export default {
-//     state,
-//     mutations,
-//     actions,
-//     getters
-//   };
-  
+import axios from 'axios';
+
+const state = {
+  user: null,
+  token: null,
+};
+
+const getters = {
+  isAuthenticated: (state) => !!state.token,
+  getUser: (state) => state.user,
+};
+
+const actions = {
+  async register({ commit }, { nombre, apellido, correo, clave }) {
+    try {
+      await axios.post('/api/usuarios/crear', { nombre, apellido, correo, clave });
+      // Aquí puedes manejar el registro exitoso, por ejemplo, redirigiendo al usuario a la página de inicio de sesión
+    } catch (error) {
+      throw new Error('Error en el registro: ' + error.response.data.mensaje);
+    }
+  },
+
+  async login({ commit }, { correo, clave }) {
+    try {
+      const response = await axios.post('/api/usuarios/autenticar', { correo, clave });
+      commit('setToken', response.data.token);
+      commit('setUser', response.data.user);
+    } catch (error) {
+      throw new Error('Error en el inicio de sesión: ' + error.response.data.mensaje);
+    }
+  },
+
+  logout({ commit }) {
+    commit('setUser', null);
+    commit('setToken', null);
+    axios.post('/api/usuarios/logout');
+  },
+
+};
+
+const mutations = {
+  setUser(state, user) {
+    state.user = user;
+  },
+  setToken(state, token) {
+    state.token = token;
+  },
+};
+
+export default {
+  state,
+  getters,
+  actions,
+  mutations,
+};

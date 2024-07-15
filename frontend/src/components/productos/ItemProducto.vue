@@ -1,38 +1,83 @@
-<!-- src/components/ProductItem.vue -->
 <template>
-    <div class="card">
-      <div id="productImagesCarousel" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item" :class="{ active: index === 0 }" v-for="(image, index) in product.images" :key="index">
-            <img :src="image" class="d-block w-100" :alt="product.name">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#productImagesCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
+  <div class="card">
+    <router-link :to="{ name: 'DetalleProducto', params: { id: product.id } }">
+      <img src="../../assets/1370270102coca-1024x445.jpg" class="p-1 card-img-top" :alt="product.name">
+    </router-link>
+      
+    <div class="card-body text-center">
+      <h5 class="card-title">{{ product.name }}</h5>
+      <p class="card-text">${{ product.price }}</p>
+    
+      <div v-if="showQuantityInput" class="mt-3">
+        <button class="btn bg-primary mx-3 rounded-circle" type="button" @click="decrementQuantity">
+          <font-awesome-icon icon="fa-solid fa-minus" style="color:#fff" />
         </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#productImagesCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
+        <input type="number" class="border rounded input-numero border-dark-subtle" v-model.number="quantity" min="1" readonly>
+        <button class="btn bg-primary mx-3 rounded-circle" type="button" @click="incrementQuantity">
+          <font-awesome-icon icon="fa-solid fa-plus" style="color:#fff" />
         </button>
       </div>
-      <div class="card-body text-center">
-        <h5 class="card-title">{{ product.name }}</h5>
-        <p class="card-text">{{ product.price }}</p>
-        <router-link :to="{ name: 'ProductDetail', params: { id: product.id } }" class="btn btn-primary">Ver Detalle</router-link>
-        <button class="btn btn-success mt-2">Agregar al Carrito</button>
-      </div>
+      <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(product, quantity)">Confirmar</button>
+      <button v-else class="btn btn-primary mt-1 mx-2" @click="toggleQuantityInput">Agregar</button>
     </div>
-  </template>
-  
-  <script>
-  export default {
-    props: {
-      product: {
-        type: Object,
-        required: true
+  </div>
+</template>
+
+<script>
+import { mapActions } from 'vuex';
+import Swal from 'sweetalert2'; // Asegúrate de importar SweetAlert2
+
+export default {
+  name: "ItemProducto",
+  props: {
+    product: {
+      type: Object,
+      required: true
+    }
+  },
+  data() {
+    return {
+      quantity: 1,
+      showQuantityInput: false
+    };
+  },
+  methods: {
+    ...mapActions('carro', ['addToCart']),
+    toggleQuantityInput() {
+      this.showQuantityInput = true;
+    },
+    confirmAddToCart(product, quantity) {
+      this.addToCart({ product, quantity });
+      this.showQuantityInput = false;
+      this.quantity = 1;
+
+      // Mostrar alerta de éxito
+      Swal.fire({
+        title: '¡Éxito!',
+        text: 'Su producto se ha añadido con éxito.',
+        icon: 'success',
+        confirmButtonText: 'Cerrar'
+      });
+    },
+    incrementQuantity() {
+      this.quantity++;
+    },
+    decrementQuantity() {
+      if (this.quantity > 1) {
+        this.quantity--;
       }
     }
-  };
-  </script>
-  
+  }
+};
+</script>
+
+<style scoped>
+.input-numero {
+  text-align: center;
+  align-content: center;
+  align-items: center;
+  width: 35px;
+  padding: 0;
+}
+</style>
+
