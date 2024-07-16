@@ -1,12 +1,12 @@
 <template>
   <div class="card">
-    <router-link :to="{ name: 'DetalleProducto', params: { id: product.id } }">
-      <img src="../../assets/1370270102coca-1024x445.jpg" class="p-1 card-img-top" :alt="product.name">
+    <router-link :to="{ name: 'DetalleProducto', params: { pk_producto: producto.pk_producto } }">
+      <img src="../../assets/1370270102coca-1024x445.jpg" class="p-1 card-img-top" :alt="producto.nombre">
     </router-link>
       
     <div class="card-body text-center">
-      <h5 class="card-title">{{ product.name }}</h5>
-      <p class="card-text">${{ product.price }}</p>
+      <h5 class="card-title">{{ producto.nombre }}</h5>
+      <p class="card-text">${{ producto.precio }}</p>
     
       <div v-if="showQuantityInput" class="mt-3">
         <button class="btn bg-primary mx-3 rounded-circle" type="button" @click="decrementQuantity">
@@ -30,9 +30,12 @@ import Swal from 'sweetalert2'; // Asegúrate de importar SweetAlert2
 export default {
   name: "ItemProducto",
   props: {
-    product: {
+    producto: {
       type: Object,
-      required: true
+      required: true,
+      validator: (value) => {
+      return value && typeof value.pk_producto !== 'undefined';
+    }
     }
   },
   data() {
