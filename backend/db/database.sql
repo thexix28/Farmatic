@@ -43,7 +43,7 @@ CREATE TABLE productos
     cantidad INT NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
     fk_categoria INT NOT NULL,
-    imagen VARCHAR(100) NOT NULL,
+    imagen VARCHAR(200) NOT NULL,
     descripcion TEXT,
     FOREIGN KEY(fk_categoria) REFERENCES categorias (pk_categoria)
 );
