@@ -92,6 +92,22 @@ export const crearProducto = async (req, res) =>
     }
 }
 
+export const obtenerCategorias = async (req, res)=>
+{
+    try {
+        const [rows] = await pool.query("SELECT * FROM categorias");
+        return res.status(200).json({
+            data: rows
+        });
+    } 
+    catch (error) {
+        res.status(500).json({
+            msg : "ocurrio un error intentelo mas tarde",
+            mensaje_error : error
+        });
+    }
+}
+
 const guardarImagen = (archivo)=>
 {
     let extension = path.extname(archivo.originalname);
