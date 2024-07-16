@@ -37,7 +37,7 @@ const state = {
   
   const getters = {
     cartItems: state => state.cart,
-    cartTotal: state => state.cart.reduce((total, item) => total + item.precio * item.quantity, 0),
+    cartTotal: state => parseFloat(state.cart.reduce((total, item) => total + item.precio * item.quantity, 0).toFixed(2)),
     cartItemCount: state => state.cart.reduce((total, item) => total + item.quantity, 0)
   };
   

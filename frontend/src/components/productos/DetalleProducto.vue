@@ -62,8 +62,8 @@
     console.error('Error fetching product details:', error);
   }
 },
-      confirmAddToCart(product, quantity) {
-      this.addToCart({ product, quantity });
+      confirmAddToCart(producto, quantity) {
+      this.addToCart({ producto, quantity });
       this.showQuantityInput = false;
       this.quantity = 1;
 
