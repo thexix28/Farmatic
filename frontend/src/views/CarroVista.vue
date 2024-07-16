@@ -7,11 +7,11 @@
     <div v-else class="row">
       <div class="col-md-8">
         <div v-for="item in cartItems" :key="item.id" class="cart-item mb-3 p-2 d-flex align-items-center">
-          <img :src="item.images" alt="item.name" class="product-image" />
+          <img :src="item.imagen" alt="item.nombre" class="product-image" />
           <div class="product-details d-flex align-items-center justify-content-between flex-grow-1 mx-3">
             <div>
-              <h5 class="product-name mx-2 my-2">{{ item.name }}</h5>
-              <p class="product-price mx-2 my-2">Precio: ${{ item.price }}</p>
+              <h5 class="product-name mx-2 my-2">{{ item.nombre }}</h5>
+              <p class="product-price mx-2 my-2">Precio: ${{ item.precio }}</p>
               <p class="product-quantity mx-2 my-2">Cantidad: {{ item.quantity }}</p>
             </div>
             <button class="btn btn-danger mx-2 my-0" @click="confirmRemoveFromCart(item.id)">

@@ -17,7 +17,7 @@
           <font-awesome-icon icon="fa-solid fa-plus" style="color:#fff" />
         </button>
       </div>
-      <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(product, quantity)">Confirmar</button>
+      <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(producto, quantity)">Confirmar</button>
       <button v-else class="btn btn-primary mt-1 mx-2" @click="toggleQuantityInput">Agregar</button>
     </div>
   </div>
@@ -49,8 +49,8 @@ export default {
     toggleQuantityInput() {
       this.showQuantityInput = true;
     },
-    confirmAddToCart(product, quantity) {
-      this.addToCart({ product, quantity });
+    confirmAddToCart(producto, quantity) {
+      this.addToCart({ producto, quantity });
       this.showQuantityInput = false;
       this.quantity = 1;
 
