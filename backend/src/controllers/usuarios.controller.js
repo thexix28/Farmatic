@@ -43,6 +43,7 @@ export const crearUsuario = async(req, res)=>
             return res.status(400).json({errores: errores});
         }
         await pool.query("INSERT INTO usuarios (nombre, apellido, correo, clave, fk_rol) VALUES (?, ?, ?, ?, ?)", [nombre, apellido, correo, clave, 2]);
+
         res.status(201).json({
             msg :  "se ha insertado el usuario con éxito",
         });
@@ -90,6 +91,22 @@ export const autenticarUsuario = async (req, res)=>
             msg :  "ocurrio un error, intentelo mas tarde",
             mensaje_error: error
         })
+    }
+}
+
+export const cerrarSesion = (req, res)=>
+{
+    try {
+        
+        res.cookie('jwt', '', {maxAge:0});
+        return res.status(200).json({msg: "success"});
+    } 
+    catch (error) 
+    {
+        return res.status(500).json({
+            msg :  "ocurrio un error, intentelo mas tarde",
+            mensaje_error: error
+        })    
     }
 }
 

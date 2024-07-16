@@ -32,6 +32,10 @@ export const crearPedido = async(req, res)=>
         fecha = `${ano}-${mes}-${dia}`;
         await pool.query("INSERT INTO pedidos (fk_cliente, fk_pago, direccion, monto, fecha) VALUES(?, ?, ?, ?, ?)", [pk_usuario, pago, direccion, monto, fecha]);
 
+        
+        const [[{ pk_pedido }]] = await pool.query("SELECT LAST_INSERT_ID() AS pk_pedido");
+        await registrarProductos(productos, pk_pedido);
+
         //console.log("he llegado hasta aqwui");
         res.json({mensaje: "se creo el pedido con exito"});
 
@@ -96,6 +100,6 @@ const crearPago = async(codigo, res)=>
 const registrarProductos = async(productos, pk_pedido)=>
 {
     productos.forEach(async(producto)=>{
-        await pool.query("INSERT INTO producto_pedido (fk_producto, fk_pedido)", [producto, pk_pedido])
+        await pool.query("INSERT INTO producto_pedido (fk_producto, fk_pedido) VALUES(?, ?)", [producto.pk_producto, pk_pedido])
     })
 }

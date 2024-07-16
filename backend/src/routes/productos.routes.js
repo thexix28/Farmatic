@@ -1,9 +1,10 @@
 import {Router} from 'express'
-import {obtenerProductos, obtenerProducto, buscarProducto  } from '../controllers/productos.controller.js';
-
+import {obtenerProductos, obtenerProducto, buscarProducto, crearProducto  } from '../controllers/productos.controller.js';
+import multer from 'multer';
 const router = Router();
-
-router.get("/api/productos", obtenerProductos)
+const upload = multer({dest: "uploads/"});  
+router.get("/api/productos", obtenerProductos);
+router.post("/api/productos/crear_producto",upload.single('imagen'), crearProducto)
 router.get("/api/productos/:pk_producto", obtenerProducto);   
 router.post("/api/productos/buscar", buscarProducto);
 
