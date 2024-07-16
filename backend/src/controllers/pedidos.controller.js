@@ -5,7 +5,9 @@ import { autenticado } from "../validaciones/usuarios/insertar.js";
 export const obtenerPedidos = async(req, res)=>
 {
     try {
-        const [rows] = await pool.query("SELECT * FROM pedidos");
+        const [rows] = await pool.query(
+            "SELECT CONCAT(usuario.nombre, ' ', usuario.apellido) AS cliente, pago.codigo_referencia AS codigo_referencia,pedido.direccion,pedido.fecha,pedido.monto,pedido.fk_estado AS fk_estado,estado.estado AS estado_pedido FROM pedidos AS pedido JOIN usuarios AS usuario ON usuario.pk_usuario = pedido.fk_cliente JOIN pagos AS pago ON pago.pk_pago = pedido.fk_pago JOIN estados AS estado ON estado.pk_estado = pedido.fk_estado"
+        );
         res.status(200).json(rows);
         
     } catch (error) {
