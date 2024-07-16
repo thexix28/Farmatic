@@ -1,10 +1,10 @@
 <template>
-  <div  class="carousel slide" :id = "idCarrusel"  data-bs-ride="carousel">
+  <div class="carousel slide" :id="idCarrusel" data-bs-ride="carousel">
     <div class="carousel-inner">
       <div class="carousel-item" :class="{ active: index === 0 }" v-for="(group, index) in productGroups" :key="index">
         <div class="row">
-          <div class="col-md-4" v-for="product in group" :key="product.id">
-            <ItemProducto :product="product" @add-to-cart="addToCart" />
+          <div class="col-md-4" v-for="producto in group" :key="producto.pk_producto">
+            <ItemProducto :producto="producto" @add-to-cart="addToCart" />
           </div>
         </div>
       </div>
@@ -21,22 +21,24 @@
 </template>
 
 <script>
+import axios from 'axios';
 import ItemProducto from '../productos/ItemProducto.vue';
 
 export default {
   name: 'ProductoCarrusel',
   props: {
-    products: {
-      type: Array,
-      required: true
-    },
     idCarrusel: {
       type: String,
       required: true
-    }
+    },
   },
   components: {
     ItemProducto
+  },
+  data() {
+    return {
+      products: []
+    };
   },
   computed: {
     productGroups() {
@@ -48,23 +50,33 @@ export default {
         acc[groupIndex].push(product);
         return acc;
       }, []);
-    },
-    carouselId() {
-      return 'productCarousel' + this._uid;
     }
   },
   methods: {
+    async fetchProducts() {
+      const categorias = this.idCarrusel === 'foodCarousel' ? [1, 2] : [3, 4];
+      try {
+        const response = await axios.post('http://localhost:3000/api/productos/buscar', {
+          fk_categoria: categorias
+        });
+        this.products = response.data.data;
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      }
+    },
     addToCart(product) {
       this.$emit('add-to-cart', product);
     }
+  },
+  created() {
+    this.fetchProducts();
   }
 };
 </script>
+
 <style scoped>
-
-
 .carousel .carousel-control-prev-icon,
 .carousel .carousel-control-next-icon {
-  filter: invert(100%); /* Makes the icons a bit gray */
+  filter: invert(100%);
 }
 </style>

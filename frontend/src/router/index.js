@@ -24,7 +24,7 @@ const routes =  [
       meta: { showNav: false }
     },
     {
-      path: '/producto/:id',
+      path: '/producto/:pk_producto',
      name: 'DetalleProducto',
      component: DetalleProducto,
      meta: { showNav: true }

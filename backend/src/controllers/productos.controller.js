@@ -49,12 +49,10 @@ export const buscarProducto = async(req, res)=>
                 filtros.push(`%${nombre}%`);
             }
 
-            if(fk_categoria)
-            {
-                consulta = consulta.includes("WHERE") ? consulta += ` AND fk_categoria = ?` : consulta += " WHERE fk_categoria = ?";
+            if(fk_categoria) {
+                consulta = consulta.includes("WHERE") ? consulta += ` AND fk_categoria IN (?)` : consulta += " WHERE fk_categoria IN (?)";
                 filtros.push(fk_categoria);
             }
-
             const [rows] =  await pool.query(consulta, filtros);
     
             if(rows.length <= 0)

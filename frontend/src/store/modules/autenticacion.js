@@ -11,14 +11,16 @@ const getters = {
 };
 
 const actions = {
-  async register({ commit }, { nombre, apellido, correo, clave }) {
+  async register({ nombre, apellido, correo, clave }) {
     try {
-      const respuesta = await axios.post('http://localhost:3000/api/usuarios', { nombre, apellido, correo, clave });
-      console.log(respuesta.data)
-      // Aquí puedes manejar el registro exitoso, por ejemplo, redirigiendo al usuario a la página de inicio de sesión
+      await axios.post('http://localhost:3000/api/usuarios', { nombre, apellido, correo, clave });
+   
+      // Aquí puedes manejar el registro exitoso, por ejemplo, mutando el estado o guardando el usuario
+ 
     } catch (error) {
       throw new Error('Error en el registro: ' + error.response.data.mensaje);
     }
+  
   },
 
   async login({ commit }, { correo, clave }) {
@@ -49,6 +51,7 @@ const mutations = {
 };
 
 export default {
+  namespaced: true,
   state,
   getters,
   actions,
