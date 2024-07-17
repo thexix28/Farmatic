@@ -5,7 +5,7 @@ const state = {
   
   const mutations = {
     ADD_TO_CART(state, { producto, quantity }) {
-      const item = state.cart.find(item => item.id === producto.pk_producto);
+      const item = state.cart.find(item => item.pk_producto === producto.pk_producto);
       if (item) {
         item.quantity += quantity;
       } else {
@@ -14,7 +14,7 @@ const state = {
       localStorage.setItem('cart', JSON.stringify(state.cart));
     },
     REMOVE_FROM_CART(state, productId) {
-      state.cart = state.cart.filter(item => item.id !== productId);
+      state.cart = state.cart.filter(item => item.pk_producto !== productId);
       localStorage.setItem('cart', JSON.stringify(state.cart));
     },
     CLEAR_CART(state) {

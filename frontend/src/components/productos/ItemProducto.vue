@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <router-link :to="{ name: 'DetalleProducto', params: { pk_producto: producto.pk_producto } }">
-      <img src="../../assets/1370270102coca-1024x445.jpg" class="p-1 card-img-top" :alt="producto.nombre">
+      <img :src="`http://localhost:3000/uploads/${producto.imagen}`" class="p-1 card-img-top" id="imagen" :alt="producto.nombre">
     </router-link>
       
     <div class="card-body text-center">
@@ -81,6 +81,10 @@ export default {
   align-items: center;
   width: 35px;
   padding: 0;
+}
+
+#imagen{
+  height: 200px;
 }
 </style>
 
