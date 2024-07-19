@@ -1,8 +1,9 @@
 import {Router} from 'express'
-import {obtenerPedidos, crearPedido } from '../controllers/pedidos.controller.js';
+import {obtenerPedidos, crearPedido, cambiarEstado } from '../controllers/pedidos.controller.js';
 
 const router = Router();
-router.get("/api/pedidos", obtenerPedidos)
+router.get("/api/pedidos/:busqueda?", obtenerPedidos);
+router.patch("/api/pedidos/:pk_pedido", cambiarEstado)
 router.post("/api/pedidos/", crearPedido);
 
 

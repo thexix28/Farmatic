@@ -5,10 +5,21 @@ import { autenticado } from "../validaciones/usuarios/insertar.js";
 export const obtenerPedidos = async(req, res)=>
 {
     try {
+        let busqueda = req.params.busqueda;
+        if(!busqueda){
+            busqueda = '';
+        } 
+        //console.log(busqueda); 
         const [rows] = await pool.query(
-            "SELECT CONCAT(usuario.nombre, ' ', usuario.apellido) AS cliente, pago.codigo_referencia AS codigo_referencia,pedido.direccion,pedido.fecha,pedido.monto,pedido.fk_estado AS fk_estado,estado.estado AS estado_pedido FROM pedidos AS pedido JOIN usuarios AS usuario ON usuario.pk_usuario = pedido.fk_cliente JOIN pagos AS pago ON pago.pk_pago = pedido.fk_pago JOIN estados AS estado ON estado.pk_estado = pedido.fk_estado"
+            "SELECT pedido.pk_pedido, CONCAT(usuario.nombre, ' ', usuario.apellido) AS cliente, pago.codigo_referencia AS codigo_referencia,pedido.direccion,pedido.fecha,pedido.monto,pedido.fk_estado AS fk_estado,estado.estado AS estado_pedido FROM pedidos AS pedido JOIN usuarios AS usuario ON usuario.pk_usuario = pedido.fk_cliente JOIN pagos AS pago ON pago.pk_pago = pedido.fk_pago JOIN estados AS estado ON estado.pk_estado = pedido.fk_estado WHERE CONCAT(usuario.nombre, ' ', usuario.apellido) LIKE ? OR pago.codigo_referencia LIKE ? OR pedido.direccion LIKE ? OR pedido.monto LIKE ? OR estado.estado LIKE ? OR pedido.fecha LIKE ?", [`%${busqueda}%`, `%${busqueda}%`, `%${busqueda}%`, `%${busqueda}%`, `%${busqueda}%`, `%${busqueda}%`]
         );
+        if(!(rows.length > 0))
+        {
+            res.status(404).json({msg: "no se han encontrado resultados para esta busqueda"});
+            return;
+        }
         res.status(200).json(rows);
+        return
         
     } catch (error) {
         res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error})
@@ -94,8 +105,31 @@ const crearPago = async(codigo, res)=>
         const [[{ pk_pago }]] = await pool.query("SELECT LAST_INSERT_ID() AS pk_pago");
         return pk_pago;
     } catch (error) {
-        res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error})
+        return res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error});
     }
+}
+
+export const cambiarEstado = async (req, res)=>
+{
+    try {
+
+        const {pk_pedido} = req.params;
+        const [rows] = await pool.query("SELECT * FROM pedidos WHERE pk_pedido = ? LIMIT 1", [pk_pedido]);
+        if(!(rows.length > 0))
+        {
+            res.status(404).json({msg: "no se ha encontrado el pedido al que se le desea cambiar su estado"});
+            return;
+        }
+        const pedido = rows[0];
+        let {fk_estado} = pedido;
+        fk_estado = fk_estado === 1 ? 2 : 1;
+    
+        await pool.query("UPDATE pedidos SET fk_estado = ? WHERE pk_pedido = ?", [fk_estado, pk_pedido]);
+        return res.status(204).send();
+    } catch (error) {
+        return res.status(500).json({msg:'Ocurrio un error inesperado', mensaje_error: error});
+    }
+    
 }
 
 //REGISTRA TODOS LOS PRODUCTOS QUE FORMAN PARTE DEL PEDIDO EN LA TABLA PIVOTE PRODUCTO_PEDIDO
