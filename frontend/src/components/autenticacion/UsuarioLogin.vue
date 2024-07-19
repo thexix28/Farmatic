@@ -17,7 +17,6 @@
           </div>
           <div class="form-group mt-4">
             <p>¿No tienes cuenta? <router-link to="/registro">Registrate</router-link> </p>
-            <p>¿Olvidaste la contraseña? <router-link to="./UsuarioRegistro.vue">Reestablecer</router-link> </p>
           </div>
           <button type="submit" class="btn form-control mt-3 btn-primary">Iniciar Sesión</button>
         </form>

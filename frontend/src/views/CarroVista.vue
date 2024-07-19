@@ -6,15 +6,15 @@
     </div>
     <div v-else class="row">
       <div class="col-md-8">
-        <div v-for="item in cartItems" :key="item.id" class="cart-item mb-3 p-2 d-flex align-items-center">
-          <img :src="item.images" alt="item.name" class="product-image" />
+        <div v-for="item in cartItems" :key="item.pk_producto" class="cart-item mb-3 p-2 d-flex align-items-center">
+          <img :src="`http://localhost:3000/uploads/${item.imagen}`" :alt=item.nombre class="product-image" />
           <div class="product-details d-flex align-items-center justify-content-between flex-grow-1 mx-3">
             <div>
-              <h5 class="product-name mx-2 my-2">{{ item.name }}</h5>
-              <p class="product-price mx-2 my-2">Precio: ${{ item.price }}</p>
+              <h5 class="product-name mx-2 my-2">{{ item.nombre }}</h5>
+              <p class="product-price mx-2 my-2">Precio: ${{ item.precio }}</p>
               <p class="product-quantity mx-2 my-2">Cantidad: {{ item.quantity }}</p>
             </div>
-            <button class="btn btn-danger mx-2 my-0" @click="confirmRemoveFromCart(item.id)">
+            <button class="btn btn-danger mx-2 my-0" @click="confirmRemoveFromCart(item.pk_producto)">
               <font-awesome-icon icon="fa-solid fa-trash" />
             </button>
           </div>
@@ -22,7 +22,7 @@
       </div>
       <div class="col-md-4">
       
-        <TransferenciaModal ref="transferenciaModal" @transferencia-success="showSuccessAlert" />
+        <TransferenciaModal ref="transferenciaModal"  />
         <div class="card p-3">
           <h3 class="my-2">Tu Pedido</h3>
           <h4 class="my-2">Total: ${{ cartTotal }}</h4>

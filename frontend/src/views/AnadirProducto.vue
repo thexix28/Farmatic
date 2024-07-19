@@ -1,74 +1,198 @@
 <template>
-    <div class="container mt-5">
-      <h3 class="my-4">Añadir Nuevo Producto</h3>
-      <form @submit.prevent="handleSubmit">
-        <div class="mb-3">
-          <label for="productName" class="form-label">Nombre del Producto</label>
-          <input type="text" class="form-control" id="productName" v-model="productName" required>
-        </div>
-        <div class="mb-3">
-          <label for="productDescription" class="form-label">Descripción</label>
-          <textarea class="form-control" id="productDescription" v-model="productDescription" required></textarea>
-        </div>
-        <div class="mb-3">
-          <label for="productPrice" class="form-label">Precio</label>
-          <input type="number" class="form-control" id="productPrice" v-model="productPrice" required>
-        </div>
-        <div class="mb-3">
-          <label for="productImage" class="form-label">Imagen</label>
-          <input type="file" class="form-control" id="productImage" @change="handleFileChange" accept="image/*">
-        </div>
-        <button type="submit" class="btn mt-3 btn-primary">Añadir Producto</button>
-      </form>
-    </div>
-  </template>
-  
-  <script>
-  export default {
-    name: 'AnadirProducto',
-    data() {
-      return {
-        productName: '',
-        productDescription: '',
-        productPrice: '',
-        productImage: null // Usaremos null para almacenar el archivo de imagen
-      };
+  <div class="container mt-5">
+    <h3 class="my-4">Añadir Nuevo Producto</h3>
+    <form @submit.prevent="handleSubmit">
+      <div class="mb-3">
+        <label for="productName" class="form-label">Nombre del Producto</label>
+        <input 
+          type="text" 
+          placeholder="Nombre del producto" 
+          class="form-control" 
+          id="productName" 
+          v-model="productName" 
+          @input="validateProductName" 
+          required
+        >
+        <div v-if="errors.productName" class="text-danger">{{ errors.productName }}</div>
+      </div>
+      <div class="mb-3">
+        <label for="productDescription" class="form-label">Descripción</label>
+        <textarea 
+          class="form-control" 
+          placeholder="Descripcion" 
+          id="productDescription" 
+          v-model="productDescription" 
+          @input="validateProductDescription" 
+          required
+        ></textarea>
+        <div v-if="errors.productDescription" class="text-danger">{{ errors.productDescription }}</div>
+      </div>
+      <div class="mb-3">
+        <label for="productCategoria" class="form-label">Categoría</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="productCategoria" 
+          v-model="productCategoria" 
+          required
+        >
+      </div>
+      <div class="mb-3">
+        <label for="productCantidad" class="form-label">Cantidad (Uds)</label>
+        <input 
+          type="number" 
+          placeholder="Uds" 
+          class="form-control" 
+          id="productCantidad" 
+          v-model="productCantidad" 
+          @input="validateProductCantidad" 
+          required
+        >
+        <div v-if="errors.productCantidad" class="text-danger">{{ errors.productCantidad }}</div>
+      </div>
+      <div class="mb-3">
+        <label for="productPrice" class="form-label">Precio ($)</label>
+        <input 
+          type="number" 
+          placeholder="$" 
+          step="0.01" 
+          class="form-control" 
+          id="productPrice" 
+          v-model="productPrice" 
+          @input="validateProductPrice" 
+          required
+        >
+        <div v-if="errors.productPrice" class="text-danger">{{ errors.productPrice }}</div>
+      </div>
+      <div class="mb-3">
+        <label for="productImage" class="form-label">Imagen</label>
+        <input 
+          type="file" 
+          class="form-control" 
+          id="productImage" 
+          @change="handleFileChange" 
+          accept="image/*" 
+          required
+        >
+      </div>
+      <button type="submit" class="btn mt-3 btn-primary">Añadir Producto</button>
+    </form>
+  </div>
+</template>
+
+<script>
+import axios from 'axios';
+import Swal from 'sweetalert2';
+
+export default {
+  name: 'AnadirProducto',
+  data() {
+    return {
+      productName: '',
+      productDescription: '',
+      productCategoria: '',
+      productCantidad: '',
+      productPrice: '',
+      productImage: null, // Usaremos null para almacenar el archivo de imagen
+      errors: {} // Objeto para almacenar errores
+    };
+  },
+  methods: {
+    handleFileChange(event) {
+      const file = event.target.files[0];
+      if (file) {
+        this.productImage = file;
+      }
     },
-    methods: {
-      handleSubmit() {
-        // Aquí deberías manejar la lógica para añadir el producto
-        // Por ejemplo, podrías enviar una solicitud a una API o actualizar el estado global
-        console.log('Producto añadido:', {
-          name: this.productName,
-          description: this.productDescription,
-          price: this.productPrice,
-          image: this.productImage // Aquí podrías enviar la imagen al servidor
-        });
+    validateProductName() {
+      if (this.productName.length < 4) {
+        this.errors.productName = 'El nombre debe tener al menos 4 caracteres.';
+      } else {
+        delete this.errors.productName;
+      }
+    },
+    validateProductDescription() {
+      if (this.productDescription.length < 10) {
+        this.errors.productDescription = 'La descripción debe tener al menos 10 caracteres.';
+      } else {
+        delete this.errors.productDescription;
+      }
+    },
+    validateProductCantidad() {
+      if (!Number.isInteger(Number(this.productCantidad))) {
+        this.errors.productCantidad = 'La cantidad debe ser un número entero.';
+      } else {
+        delete this.errors.productCantidad;
+      }
+    },
+    validateProductPrice() {
+      const priceRegex = /^\d+(\.\d{1,2})?$/;
+      if (!priceRegex.test(this.productPrice)) {
+        this.errors.productPrice = 'El precio debe ser un número con hasta 2 decimales.';
+      } else {
+        delete this.errors.productPrice;
+      }
+    },
+    async handleSubmit() {
+      this.validateProductName();
+      this.validateProductDescription();
+      this.validateProductCantidad();
+      this.validateProductPrice();
+      
+      if (Object.keys(this.errors).length === 0) {
+        const formData = new FormData();
+        formData.append('nombre', this.productName);
+        formData.append('descripcion', this.productDescription);
+        formData.append('fk_categoria', this.productCategoria);
+        formData.append('cantidad', this.productCantidad);
+        formData.append('precio', this.productPrice);
+        formData.append('imagen', this.productImage);
+
+        try {
+          const response = await axios.post('http://localhost:3000/api/productos/crear_producto', formData, {
+            headers: {
+              'Content-Type': 'multipart/form-data'
+            }
+          });
+          if (response.status === 201) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Producto añadido',
+              text: 'El producto ha sido añadido con éxito.',
+            })
+          }
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.response?.data?.msg || 'Ocurrió un error. Inténtelo más tarde.',
+          });
+        }
+
         // Limpiar los campos del formulario después de añadir el producto
         this.productName = '';
         this.productDescription = '';
+        this.productCategoria = '';
+        this.productCantidad = '';
         this.productPrice = '';
         this.productImage = null;
-      },
-      handleFileChange(event) {
-        const file = event.target.files[0];
-        if (file) {
-          this.productImage = file;
-        }
       }
     }
-  };
-  </script>
-  
-  <style scoped>
-  .container {
-    max-width: 600px;
   }
-  
-  #productDescription {
-    resize: none;
-    height: 100px;
-  }
-  
-  </style>
-  
+};
+</script>
+
+<style scoped>
+.container {
+  max-width: 600px;
+}
+
+#productDescription {
+  resize: none;
+  height: 100px;
+}
+
+.text-danger {
+  color: red;
+}
+</style>

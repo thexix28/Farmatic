@@ -3,13 +3,13 @@
   <div class="container text-center mt-5">
     <div class="row">
       <div class="col div-img">
-        <img src="../../assets/10_7_2024 8_59_42.png" alt="Imagen del producto" class="img-fluid img">
+        <img :src="`http://localhost:3000/uploads/${producto.imagen}`" alt="Imagen del producto" class="img-fluid img">
       </div>
       <div class="col text-left">
         <div v-if="producto">
           <h5 class="my-4">{{ producto.nombre }}</h5>
           <p class="my-4"><b>${{ producto.precio }}</b></p>
-          <p class="my-4">Descripción</p>
+          <p class="my-4">{{ producto.descripcion }}</p>
           <div class="mb-3">
             <button class="btn bg-primary mx-3 rounded-circle" type="button" @click="decrementQuantity">
               <font-awesome-icon icon="fa-solid fa-minus" style="color:#fff" />
@@ -40,7 +40,7 @@
     name: 'DetalleProducto',
     data() {
       return {
-        producto: null,
+        producto: {}, // Inicializa como objeto vacío
         quantity: 1
       };
     },
@@ -56,14 +56,15 @@
   const pk_producto = this.$route.params.pk_producto; // Get the product ID from the route
   try {
     const response = await axios.get(`http://localhost:3000/api/productos/${pk_producto}`);
+    console.log('Respuesta del servidor:', response.data); // Verifica la respuesta
     this.producto = response.data.data; // Set the fetched product
     console.log('Producto recibido:', this.producto);
   } catch (error) {
     console.error('Error fetching product details:', error);
   }
 },
-      confirmAddToCart(product, quantity) {
-      this.addToCart({ product, quantity });
+      confirmAddToCart(producto, quantity) {
+      this.addToCart({ producto, quantity });
       this.showQuantityInput = false;
       this.quantity = 1;
 

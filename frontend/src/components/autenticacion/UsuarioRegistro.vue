@@ -5,29 +5,43 @@
         <router-link to="/"><img src="../../../public/logo.jpg" class="mx-auto d-block img-fluid mb-3" alt=""></router-link>
         <form class="border light-subtle rounded p-3" @submit.prevent="handleSubmit">
           <legend>Crear Cuenta</legend>
+          
+          <!-- Nombre -->
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-user" class="px-2"/>
             <label class="mb-1" for="nombre">Nombre</label>
             <input v-model="nombre" type="text" required class="form-control" id="nombre" placeholder="Ingrese su nombre">
+            <div v-if="errores.nombre" class="text-danger">{{ errores.nombre }}</div>
           </div>
+          
+          <!-- Apellido -->
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-user" class="px-2"/>
             <label class="mb-1" for="apellido">Apellido</label>
             <input v-model="apellido" type="text" required class="form-control" id="apellido" placeholder="Ingrese su apellido">
+            <div v-if="errores.apellido" class="text-danger">{{ errores.apellido }}</div>
           </div>
+          
+          <!-- Correo -->
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-envelope" class="px-2"/>
             <label class="mb-1" for="correo">Correo Electrónico</label>
             <input v-model="correo" type="email" required class="form-control" id="correo" placeholder="Ingrese su correo">
+            <div v-if="errores.correo" class="text-danger">{{ errores.correo }}</div>
           </div>
+          
+          <!-- Contraseña -->
           <div class="form-group mt-3">
             <font-awesome-icon icon="fa-solid fa-lock" class="px-2" />
             <label class="mb-1" for="clave">Contraseña</label>
             <input v-model="clave" required type="password" class="form-control" id="clave" placeholder="Ingrese su contraseña">
+            <div v-if="errores.clave" class="text-danger">{{ errores.clave }}</div>
           </div>
+          
           <div class="form-group mt-4">
             <p>¿Ya tienes cuenta? <router-link to="/login">Iniciar Sesión</router-link> </p>
           </div>
+          
           <button type="submit" class="btn form-control mt-3 btn-primary">Crear Cuenta</button>
         </form>
       </div>
@@ -36,8 +50,8 @@
 </template>
 
 <script>
-//import { mapActions } from 'vuex';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export default {
   data() {
@@ -46,27 +60,71 @@ export default {
       apellido: '',
       correo: '',
       clave: '',
+      errores: {}
     };
   },
   methods: {
-    //...mapActions('autenticacion', ['register']),
     async handleSubmit() {
-      /*try {
-        await this.register({ nombre: this.nombre, apellido: this.apellido, correo: this.correo, clave: this.clave });
-        alert('Registro exitoso, ahora puedes iniciar sesión.');
-        this.$router.push('/login');
-      } catch (error) {
-        alert(error.message);
-      }*/
+      this.errores = {}; // Limpiar errores
+      let valido = true;
+
+      // Validar Nombre
+      if (!/^[A-Za-z]{4,}$/.test(this.nombre)) {
+        this.errores.nombre = 'El nombre debe tener al menos 4 caracteres';
+        valido = false;
+      }
+
+      // Validar Apellido
+      if (!/^[A-Za-z]{4,}$/.test(this.apellido)) {
+        this.errores.apellido = 'El apellido debe tener al menos 4 caracteres';
+        valido = false;
+      }
+
+      // Validar Correo
+      if (!this.validarCorreo(this.correo)) {
+        this.errores.correo = 'El correo electrónico no es válido.';
+        valido = false;
+      }
+
+      // Validar Contraseña
+      if (this.clave.length < 6) {
+        this.errores.clave = 'La contraseña debe tener al menos 6 caracteres.';
+        valido = false;
+      }
+
+      // Si no es válido, detener el envío del formulario
+      if (!valido) return;
 
       try {
-      const { data } = await axios.post('http://localhost:3000/api/usuarios', { nombre: this.nombre, apellido: this.apellido, correo: this.correo, clave: this.clave });
-      console.log(data)
-      // Aquí puedes manejar el registro exitoso, por ejemplo, redirigiendo al usuario a la página de inicio de sesión
-    } catch (error) {
-      throw new Error('Error en el registro: ' + error.response.data.mensaje);
-    }
+        const { data } = await axios.post('http://localhost:3000/api/usuarios', {
+          nombre: this.nombre,
+          apellido: this.apellido,
+          correo: this.correo,
+          clave: this.clave
+        });
+        console.log(data);
+         // Mostrar SweetAlert y redirigir al home
+         Swal.fire({
+          icon: 'success',
+          title: 'Registro exitoso',
+          text: 'Tu cuenta ha sido creada exitosamente.',
+        }).then(() => {
+          this.$router.push('/');
+        });
+      } catch (error) {
+        this.errores.generico = 'Error en el registro: ' + error.response.data.mensaje;
+      }
     },
-  },
+    validarCorreo(correo) {
+      const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return re.test(correo);
+    }
+  }
 };
 </script>
+
+<style scoped>
+.text-danger {
+  color: red;
+}
+</style>

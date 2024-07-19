@@ -4,17 +4,17 @@ const state = {
   };
   
   const mutations = {
-    ADD_TO_CART(state, { product, quantity }) {
-      const item = state.cart.find(item => item.id === product.id);
+    ADD_TO_CART(state, { producto, quantity }) {
+      const item = state.cart.find(item => item.pk_producto === producto.pk_producto);
       if (item) {
         item.quantity += quantity;
       } else {
-        state.cart.push({ ...product, quantity });
+        state.cart.push({ ...producto, quantity });
       }
       localStorage.setItem('cart', JSON.stringify(state.cart));
     },
     REMOVE_FROM_CART(state, productId) {
-      state.cart = state.cart.filter(item => item.id !== productId);
+      state.cart = state.cart.filter(item => item.pk_producto !== productId);
       localStorage.setItem('cart', JSON.stringify(state.cart));
     },
     CLEAR_CART(state) {
@@ -24,8 +24,8 @@ const state = {
   };
   
   const actions = {
-    addToCart({ commit }, { product, quantity }) {
-      commit('ADD_TO_CART', { product, quantity });
+    addToCart({ commit }, { producto, quantity }) {
+      commit('ADD_TO_CART', { producto, quantity });
     },
     removeFromCart({ commit }, productId) {
       commit('REMOVE_FROM_CART', productId);
@@ -37,7 +37,7 @@ const state = {
   
   const getters = {
     cartItems: state => state.cart,
-    cartTotal: state => state.cart.reduce((total, item) => total + item.price * item.quantity, 0),
+    cartTotal: state => parseFloat(state.cart.reduce((total, item) => total + item.precio * item.quantity, 0).toFixed(2)),
     cartItemCount: state => state.cart.reduce((total, item) => total + item.quantity, 0)
   };
   

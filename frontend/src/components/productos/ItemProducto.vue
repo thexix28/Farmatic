@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <router-link :to="{ name: 'DetalleProducto', params: { pk_producto: producto.pk_producto } }">
-      <img src="../../assets/1370270102coca-1024x445.jpg" class="p-1 card-img-top" :alt="producto.nombre">
+      <img :src="`http://localhost:3000/uploads/${producto.imagen}`" class="p-1 card-img-top" id="imagen" :alt="producto.nombre">
     </router-link>
       
     <div class="card-body text-center">
@@ -17,7 +17,7 @@
           <font-awesome-icon icon="fa-solid fa-plus" style="color:#fff" />
         </button>
       </div>
-      <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(product, quantity)">Confirmar</button>
+      <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(producto, quantity)">Confirmar</button>
       <button v-else class="btn btn-primary mt-1 mx-2" @click="toggleQuantityInput">Agregar</button>
     </div>
   </div>
@@ -49,8 +49,8 @@ export default {
     toggleQuantityInput() {
       this.showQuantityInput = true;
     },
-    confirmAddToCart(product, quantity) {
-      this.addToCart({ product, quantity });
+    confirmAddToCart(producto, quantity) {
+      this.addToCart({ producto, quantity });
       this.showQuantityInput = false;
       this.quantity = 1;
 
@@ -81,6 +81,10 @@ export default {
   align-items: center;
   width: 35px;
   padding: 0;
+}
+
+#imagen{
+  height: 200px;
 }
 </style>
 
