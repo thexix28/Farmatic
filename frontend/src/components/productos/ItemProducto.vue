@@ -18,13 +18,13 @@
         </button>
       </div>
       <button v-if="showQuantityInput" class="btn btn-primary mt-2 mx-2" @click="confirmAddToCart(producto, quantity)">Confirmar</button>
-      <button v-else class="btn btn-primary mt-1 mx-2" @click="toggleQuantityInput">Agregar</button>
+      <button v-else class="btn btn-primary mt-1 mx-2" @click="handleAddToCart">Agregar</button>
     </div>
   </div>
 </template>
 
 <script>
-import { mapActions } from 'vuex';
+import { mapActions, mapGetters } from 'vuex';
 import Swal from 'sweetalert2'; // Asegúrate de importar SweetAlert2
 
 export default {
@@ -34,8 +34,8 @@ export default {
       type: Object,
       required: true,
       validator: (value) => {
-      return value && typeof value.pk_producto !== 'undefined';
-    }
+        return value && typeof value.pk_producto !== 'undefined';
+      }
     }
   },
   data() {
@@ -44,8 +44,24 @@ export default {
       showQuantityInput: false
     };
   },
+  computed: {
+    ...mapGetters(['isAuthenticated'])
+  },
   methods: {
     ...mapActions('carro', ['addToCart']),
+    handleAddToCart() {
+      if (this.isAuthenticated) {
+        this.toggleQuantityInput();
+      } else {
+        // Mostrar alerta de error
+        Swal.fire({
+          title: '¡Error!',
+          text: 'Debes iniciar sesión para añadir productos al carrito.',
+          icon: 'error',
+          confirmButtonText: 'Cerrar'
+        });
+      }
+    },
     toggleQuantityInput() {
       this.showQuantityInput = true;
     },
@@ -83,8 +99,7 @@ export default {
   padding: 0;
 }
 
-#imagen{
+#imagen {
   height: 200px;
 }
 </style>
-

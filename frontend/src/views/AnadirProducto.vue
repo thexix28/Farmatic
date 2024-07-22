@@ -29,13 +29,17 @@
       </div>
       <div class="mb-3">
         <label for="productCategoria" class="form-label">Categoría</label>
-        <input 
-          type="text" 
+        <select 
           class="form-control" 
           id="productCategoria" 
           v-model="productCategoria" 
           required
         >
+          <option v-for="categoria in categorias" :key="categoria.pk_categoria" :value="categoria.pk_categoria">
+            {{ categoria.categoria }}
+          </option>
+        </select>
+        <div v-if="errors.productCategoria" class="text-danger">{{ errors.productCategoria }}</div>
       </div>
       <div class="mb-3">
         <label for="productCantidad" class="form-label">Cantidad (Uds)</label>
@@ -94,8 +98,18 @@ export default {
       productCantidad: '',
       productPrice: '',
       productImage: null, // Usaremos null para almacenar el archivo de imagen
+      categorias: [], // Para almacenar las categorías obtenidas del backend
       errors: {} // Objeto para almacenar errores
     };
+  },
+  async created() {
+    // Obtener categorías al montar el componente
+    try {
+      const { data } = await axios.get('http://localhost:3000/api/productos/categorias');
+      this.categorias = data.data;
+    } catch (error) {
+      console.error('Error al obtener categorías:', error);
+    }
   },
   methods: {
     handleFileChange(event) {
@@ -119,16 +133,16 @@ export default {
       }
     },
     validateProductCantidad() {
-      if (!Number.isInteger(Number(this.productCantidad))) {
-        this.errors.productCantidad = 'La cantidad debe ser un número entero.';
+      if (!Number.isInteger(Number(this.productCantidad)) || this.productCantidad < 1) {
+        this.errors.productCantidad = 'La cantidad debe ser un número entero mayor que 0.';
       } else {
         delete this.errors.productCantidad;
       }
     },
     validateProductPrice() {
       const priceRegex = /^\d+(\.\d{1,2})?$/;
-      if (!priceRegex.test(this.productPrice)) {
-        this.errors.productPrice = 'El precio debe ser un número con hasta 2 decimales.';
+      if (!priceRegex.test(this.productPrice) || this.productPrice <= 0) {
+        this.errors.productPrice = 'El precio debe ser un número mayor que 0 con hasta 2 decimales.';
       } else {
         delete this.errors.productPrice;
       }

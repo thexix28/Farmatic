@@ -1,59 +1,66 @@
+// store/modules/autenticacion.js
 import axios from 'axios';
 
 const state = {
-  user: null,
   token: null,
-};
-
-const getters = {
-  isAuthenticated: (state) => !!state.token,
-  getUser: (state) => state.user,
-};
-
-const actions = {
-  async register({ nombre, apellido, correo, clave }) {
-    try {
-      await axios.post('http://localhost:3000/api/usuarios', { nombre, apellido, correo, clave });
-   
-      // Aquí puedes manejar el registro exitoso, por ejemplo, mutando el estado o guardando el usuario
- 
-    } catch (error) {
-      throw new Error('Error en el registro: ' + error.response.data.mensaje);
-    }
-  
-  },
-
-  async login({ commit }, { correo, clave }) {
-    try {
-      const response = await axios.post('/api/usuarios/autenticar', { correo, clave });
-      commit('setToken', response.data.token);
-      commit('setUser', response.data.user);
-    } catch (error) {
-      throw new Error('Error en el inicio de sesión: ' + error.response.data.mensaje);
-    }
-  },
-
-  logout({ commit }) {
-    commit('setUser', null);
-    commit('setToken', null);
-    axios.post('/api/usuarios/logout');
-  },
-
+  user: null
 };
 
 const mutations = {
-  setUser(state, user) {
-    state.user = user;
-  },
-  setToken(state, token) {
+  SET_TOKEN(state, token) {
     state.token = token;
   },
+  SET_USER(state, user) {
+    state.user = user;
+  },
+  CLEAR_AUTH_DATA(state) {
+    state.token = null;
+    state.user = null;
+  }
+};
+
+const actions = {
+  async login({ commit }, authData) {
+    try {
+      const response = await axios.post('http://localhost:3000/api/usuarios/login', {
+        correo: authData.correo,
+        clave: authData.clave
+      }, {
+        withCredentials: true // Asegúrate de incluir las cookies en la solicitud
+      });
+      commit('SET_TOKEN', response.data.token);
+      console.log(response.data.token);
+    } catch (error) {
+      throw new Error(error.response?.data?.mensaje || 'Error al iniciar sesión.');
+    }
+  },
+
+  async logout({ commit }) {
+    try {
+      await axios.post('http://localhost:3000/api/usuarios/logout', {}, {
+        withCredentials: true
+      });
+      commit('CLEAR_AUTH_DATA');
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+    }
+  }
+};
+
+
+const getters = {
+  isAuthenticated(state) {
+    console.log('Estado de autenticación:', !!state.token);
+    return !!state.token;
+  },
+  getUser(state) {
+    return state.user;
+  }
 };
 
 export default {
-  namespaced: true,
   state,
-  getters,
-  actions,
   mutations,
+  actions,
+  getters
 };

@@ -27,6 +27,7 @@
 
 <script>
 import { mapActions } from 'vuex';
+import Swal from 'sweetalert2';
 
 export default {
   data() {
@@ -36,14 +37,24 @@ export default {
     };
   },
   methods: {
-    ...mapActions('auth', ['login']),
+    ...mapActions(['login']),
     async handleSubmit() {
       try {
         await this.login({ correo: this.correo, clave: this.clave });
-        alert('Inicio de sesión exitoso.');
+        console.log(this.correo, this.clave)
+        Swal.fire({
+          icon: 'success',
+          title: 'Inicio de sesión exitoso',
+          showConfirmButton: false,
+          timer: 1500
+        });
         this.$router.push('/');
       } catch (error) {
-        alert(error.message);
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: error.message
+        });
       }
     }
   }

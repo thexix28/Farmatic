@@ -10,9 +10,9 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faTwitter, faGithub, faFacebook, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons'
-import { faTrash, faPenToSquare, faPlus,  faMinus,  faCartShopping, faHome, faMagnifyingGlass , faUser,faLock, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faRightFromBracket, faTrash, faPenToSquare, faPlus,  faMinus,  faCartShopping, faHome, faMagnifyingGlass , faUser,faLock, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 
-library.add( faPenToSquare, faPlus,faMinus, faLinkedin,  faInstagram, faFacebook,faGithub ,faTwitter, faCartShopping,faMagnifyingGlass, faHome, faUser, faLock, faEnvelope, faTrash)
+library.add( faRightFromBracket,faPenToSquare, faPlus,faMinus, faLinkedin,  faInstagram, faFacebook,faGithub ,faTwitter, faCartShopping,faMagnifyingGlass, faHome, faUser, faLock, faEnvelope, faTrash)
 
 const app = createApp(App)
 .component('font-awesome-icon', FontAwesomeIcon)

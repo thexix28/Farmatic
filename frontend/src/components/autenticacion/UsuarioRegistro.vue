@@ -43,6 +43,9 @@
           </div>
           
           <button type="submit" class="btn form-control mt-3 btn-primary">Crear Cuenta</button>
+          
+          <!-- Error genérico -->
+          <div v-if="errores.generico" class="text-danger mt-3">{{ errores.generico }}</div>
         </form>
       </div>
     </div>
@@ -102,17 +105,22 @@ export default {
           correo: this.correo,
           clave: this.clave
         });
-        console.log(data);
-         // Mostrar SweetAlert y redirigir al home
-         Swal.fire({
+        console.log(data)
+        // Mostrar SweetAlert y redirigir al home
+        Swal.fire({
           icon: 'success',
           title: 'Registro exitoso',
           text: 'Tu cuenta ha sido creada exitosamente.',
         }).then(() => {
-          this.$router.push('/');
+          this.$router.push('/login');
         });
+
       } catch (error) {
-        this.errores.generico = 'Error en el registro: ' + error.response.data.mensaje;
+        if (error.response && error.response.status === 400) {
+          this.errores.correo = 'El correo ya está en uso, elija otro.';
+        } else {
+          this.errores.generico = 'Error en el registro: ' + (error.response?.data?.mensaje || 'Ocurrió un error, inténtelo más tarde.');
+        }
       }
     },
     validarCorreo(correo) {

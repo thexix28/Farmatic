@@ -4,7 +4,7 @@
       <div class="carousel-item" :class="{ active: index === 0 }" v-for="(group, index) in productGroups" :key="index">
         <div class="row">
           <div class="col-md-4" v-for="producto in group" :key="producto.pk_producto">
-            <ItemProducto :producto="producto" @add-to-cart="addToCart" />
+            <ItemProducto :producto="producto"  />
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@ export default {
   },
   methods: {
     async fetchProducts() {
-      const categorias = this.idCarrusel === 'foodCarousel' ? [1, 2] : [3, 4];
+      const categorias = this.idCarrusel === 'foodCarousel' ? [3, 4] : [1, 2];
       try {
         const response = await axios.post('http://localhost:3000/api/productos/buscar', {
           fk_categoria: categorias
@@ -64,9 +64,7 @@ export default {
         console.error('Error fetching products:', error);
       }
     },
-    addToCart(product) {
-      this.$emit('add-to-cart', product);
-    }
+  
   },
   created() {
     this.fetchProducts();

@@ -7,7 +7,7 @@
     <div v-else>
       <div class="row mx-4">
   <div class="col-md-4 mb-4" v-for="producto in paginatedResults" :key="producto.pk_producto">
-    <ItemProducto v-if="producto && producto.pk_producto" :producto="producto" @add-to-cart="addToCart" />
+    <ItemProducto v-if="producto && producto.pk_producto" :producto="producto" />
 
   </div>
 </div>
@@ -73,9 +73,7 @@ export default {
         this.currentPage = page;
       }
     },
-    addToCart(producto) {
-      console.log('Producto agregado al carrito:', producto);
-    },
+   
     handleSearchQueryChange(newQuery) {
       this.searchQuery = newQuery;
       this.currentPage = 1; // Reiniciar la página al hacer una nueva búsqueda

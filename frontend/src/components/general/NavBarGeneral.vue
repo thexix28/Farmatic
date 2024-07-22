@@ -35,14 +35,17 @@
             </router-link>
           </li>
           <li class="nav-item px-3">
-            <router-link to="/login" class="nav-link active" aria-current="page">
-              <font-awesome-icon icon="fa-solid fa-user" class="me-2" style="color:#73c2fb" />Iniciar Sesión
-            </router-link>
-          </li>
-          <li class="nav-item px-3">
             <router-link to="/cart" class="nav-link active" aria-current="page">
               <font-awesome-icon icon="fa-solid fa-cart-shopping" class="me-2" style="color:#73c2fb;" />Cesta
             </router-link>
+          </li>
+          <li class="nav-item px-3">
+            <router-link v-if="!isAuthenticated" to="/login" class="nav-link active" aria-current="page">
+              <font-awesome-icon icon="fa-solid fa-user" class="me-2" style="color:#73c2fb" />Iniciar Sesión
+            </router-link>
+            <button v-if="isAuthenticated" @click="handleLogout" class="btn nav-link active">
+              <font-awesome-icon icon="fa-solid fa-right-from-bracket" style="color: #73c2fb;" class="me-2" />Cerrar Sesión
+            </button>
           </li>
         </ul>
       </div>
@@ -51,6 +54,9 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex';
+import Swal from 'sweetalert2';
+
 export default {
   name: 'NavBarGeneral',
   props: {
@@ -65,16 +71,28 @@ export default {
     };
   },
   computed: {
+    ...mapGetters(['isAuthenticated']),
     isAdmin() {
       // Aquí puedes añadir la lógica para comprobar si el usuario es administrador.
       return true; // Cambia esto con la lógica real de comprobación
     }
   },
   methods: {
+    ...mapActions(['logout']),
     handleSearch() {
       if (this.query.trim() !== '') {
         this.$router.push({ path: '/busqueda', query: { q: this.query } });
       }
+    },
+    handleLogout() {
+      this.logout();
+      Swal.fire({
+        icon: 'success',
+        title: 'Sesión cerrada',
+        showConfirmButton: false,
+        timer: 1500
+      });
+      this.$router.push('/');
     }
   }
 };
