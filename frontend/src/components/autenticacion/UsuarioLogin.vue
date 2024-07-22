@@ -37,7 +37,7 @@ export default {
     };
   },
   methods: {
-    ...mapActions(['login']),
+    ...mapActions('autenticacion',['login']),
     async handleSubmit() {
       try {
         await this.login({ correo: this.correo, clave: this.clave });

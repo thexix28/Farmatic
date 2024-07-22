@@ -45,7 +45,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(['isAuthenticated'])
+    ...mapGetters('autenticacion',['isAuthenticated'])
   },
   methods: {
     ...mapActions('carro', ['addToCart']),

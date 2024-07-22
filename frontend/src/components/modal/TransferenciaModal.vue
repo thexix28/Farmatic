@@ -27,8 +27,9 @@
 </template>
 
 <script>
-import { mapActions } from 'vuex';
+import { mapActions, mapGetters } from 'vuex';
 import Swal from 'sweetalert2';
+import axios from 'axios';
 
 export default {
   data() {
@@ -39,28 +40,64 @@ export default {
       validAddress: true
     };
   },
+  computed: {
+    ...mapGetters('carro', ['cartItems']),
+    ...mapGetters('autenticacion',['isAuthenticated']) // Asegúrate de que este getter está definido en tu store
+  },
   methods: {
     ...mapActions('carro', ['clearCart']),
-    submitTransferData() {
+    async submitTransferData() {
       const digits = String(this.transferDigits).trim();
       this.validDigits = digits.length === 4 && /^\d+$/.test(digits);
       this.validAddress = this.address.length > 6;
 
       if (this.validDigits && this.validAddress) {
-        this.clearCart();
-        this.closeModal();
-        
-        // SweetAlert para transferencia exitosa
-        Swal.fire({
-          icon: 'success',
-          title: 'Transferencia exitosa',
-          text: 'Su pedido ya va en camino.',
-          confirmButtonText: 'Cerrar',
-        }).then((result) => {
-          if (result.isConfirmed) {
-            this.$emit('transferencia-success');
-          }
-        });
+        if (!this.isAuthenticated) {
+          Swal.fire({
+            title: '¡Error!',
+            text: 'Debes iniciar sesión para realizar un pedido.',
+            icon: 'error',
+            confirmButtonText: 'Cerrar'
+          });
+          return;
+        }
+
+        try {
+          const token = this.$store.state.autenticacion.token; 
+          console.log(token)// Asumiendo que tu token está almacenado en el estado auth
+          const response = await axios.post('http://localhost:3000/api/pedidos', {
+            productos: this.cartItems,
+            codigo_referencia: this.transferDigits,
+            direccion: this.address
+          }, {
+            headers: {
+              Authorization: `Bearer ${token}`
+            },
+            withCredentials: true
+          });
+
+          // Mostrar alerta de éxito
+          Swal.fire({
+            icon: 'success',
+            title: 'Transferencia exitosa',
+            text: response.data.mensaje,
+            confirmButtonText: 'Cerrar',
+          }).then((result) => {
+            if (result.isConfirmed) {
+              this.$emit('transferencia-success');
+            }
+          });
+
+          this.clearCart(); // Vaciar el carrito después de la compra
+          this.closeModal();
+        } catch (error) {
+          Swal.fire({
+            title: '¡Error!',
+            text: error.response ? error.response.data.msg : 'Ocurrió un error inesperado.',
+            icon: 'error',
+            confirmButtonText: 'Cerrar'
+          });
+        }
       }
     },
     closeModal() {

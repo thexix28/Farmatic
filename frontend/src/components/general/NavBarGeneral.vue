@@ -71,14 +71,14 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(['isAuthenticated']),
+    ...mapGetters('autenticacion',['isAuthenticated']),
     isAdmin() {
       // Aquí puedes añadir la lógica para comprobar si el usuario es administrador.
       return true; // Cambia esto con la lógica real de comprobación
     }
   },
   methods: {
-    ...mapActions(['logout']),
+    ...mapActions('autenticacion',['logout']),
     handleSearch() {
       if (this.query.trim() !== '') {
         this.$router.push({ path: '/busqueda', query: { q: this.query } });

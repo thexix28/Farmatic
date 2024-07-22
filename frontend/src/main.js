@@ -19,12 +19,12 @@ const app = createApp(App)
 .component('FooterGeneral', FooterGeneral)
 .component('NavBarGeneral', NavBarGeneral )
 
+store.dispatch('autenticacion/initializeAuth')
 
 // Configura la URL base para las peticiones HTTP
 axios.defaults.baseURL = 'http://localhost:3000';
 
 app.use(router);
 app.use(store);
-
 
 app.mount('#app');
