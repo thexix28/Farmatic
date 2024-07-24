@@ -31,8 +31,16 @@
             <td>{{ pedido.fecha }}</td>
             <td>
               <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" :id="'estado-' + pedido.pk_pedido" v-model="pedido.isDelivered" @change="toggleEstado(pedido)">
-                <label class="form-check-label" :for="'estado-' + pedido.pk_pedido">{{ pedido.isDelivered ? 'Entregado' : 'Pendiente' }}</label>
+                <input 
+                  class="form-check-input" 
+                  type="checkbox" 
+                  :id="'estado-' + pedido.pk_pedido" 
+                  :checked="pedido.fk_estado === 2"
+                  @change="toggleEstado(pedido)"
+                >
+                <label class="form-check-label" :for="'estado-' + pedido.pk_pedido">
+                  {{ pedido.fk_estado === 2 ? 'Entregado' : 'Pendiente' }}
+                </label>
               </div>
             </td>
           </tr>

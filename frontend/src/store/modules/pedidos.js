@@ -28,8 +28,12 @@ const actions = {
     },
     async toggleEstado({ commit }, pedido) {
       try {
-        await axios.patch(`/api/pedidos/${pedido.pk_pedido}`);
-        const updatedPedido = { ...pedido, fk_estado: pedido.fk_estado === 1 ? 2 : 1 };
+        // Cambiar el estado a nivel de backend
+        const nuevoEstado = pedido.fk_estado === 1 ? 2 : 1;
+        await axios.patch(`/api/pedidos/${pedido.pk_pedido}`, { estado: nuevoEstado });
+        
+        // Actualizar el estado localmente
+        const updatedPedido = { ...pedido, fk_estado: nuevoEstado };
         commit('UPDATE_PEDIDO_ESTADO', updatedPedido);
       } catch (error) {
         console.error('Error updating estado:', error);

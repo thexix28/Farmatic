@@ -46,7 +46,7 @@ export default {
     this.fetchProductDetails();
   },
   computed: {
-    ...mapGetters('autenticacion',['isAuthenticated'])
+    ...mapGetters('autenticacion',['isAuthenticated']),
   },
   methods: {
     ...mapActions('carro', ['addToCart']),

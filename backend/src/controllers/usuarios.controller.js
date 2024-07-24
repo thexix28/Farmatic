@@ -82,7 +82,7 @@ export const autenticarUsuario = async (req, res)=>
             maxAge: 24 * 60 * 60 * 1000 // 1 dia
         });
 
-        res.json({mensaje : "success", token: token});
+        res.json({mensaje : "success", token: token, pk_usuario: usuario.pk_usuario});
     } 
     
     catch (error) 
