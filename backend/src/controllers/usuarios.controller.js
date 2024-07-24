@@ -65,7 +65,7 @@ export const autenticarUsuario = async (req, res)=>
         let {correo, clave} = req.body;
         correo = correo.trim();
         clave = clave.trim();
-        const [rows] = await pool.query("SELECT * FROM usuarios WHERE correo = ? AND clave = ? LIMIT 1", [correo, clave]);
+        const [rows] = await pool.query("SELECT pk_usuario, nombre, apellido, correo, fk_rol FROM usuarios WHERE correo = ? AND clave = ? LIMIT 1", [correo, clave]);
         if(rows.length <= 0)
         {
             return res.status(404).json({
@@ -82,7 +82,7 @@ export const autenticarUsuario = async (req, res)=>
             maxAge: 24 * 60 * 60 * 1000 // 1 dia
         });
 
-        res.json({mensaje : "success", token: token, pk_usuario: usuario.pk_usuario});
+        res.json({mensaje : "success", token: token, pk_usuario: usuario.pk_usuario, datos_usuario : usuario});
     } 
     
     catch (error) 

@@ -7,12 +7,12 @@ router.post("/api/usuarios", crearUsuario);
 router.post("/api/usuarios/login", autenticarUsuario);   
 
 router.post("/api/usuarios/logout", cerrarSesion);
-router.get("/employees/:id", getEmployee);
+//router.get("/employees/:id", getEmployee);
 
-router.delete("/employees/:id", deleteEmployee);
+//router.delete("/employees/:id", deleteEmployee);
 //router.post("/employees", createEmployee);
 
-router.put("/employees/:id", updateEmployee);
+//router.put("/employees/:id", updateEmployee);
 
 
 export default router 
