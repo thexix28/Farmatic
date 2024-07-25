@@ -32,15 +32,15 @@ export default {
       searchQuery: this.$route.query.q || '',
       currentPage: 1,
       itemsPerPage: 15,
-      productos: [] // Aquí se cargarán los productos filtrados
+      productos: [] 
     };
   },
   computed: {
     filteredProducts() {
-      console.log('Productos filtrados:', this.productos); // Agrega este lo
+      console.log('Productos filtrados:', this.productos); 
     return this.productos.filter(producto => {
       
-      if (!producto) return false; // Evitar acceder a null
+      if (!producto) return false; 
       console.log(producto.pk_producto, producto.nombre); 
         const productName = producto.nombre ? producto.nombre.toLowerCase() : '';
         const searchQuery = this.searchQuery.toLowerCase();
@@ -62,7 +62,7 @@ export default {
         const response = await axios.post('http://localhost:3000/api/productos/buscar', {
           nombre: this.searchQuery
         });
-        this.productos = response.data.data || []; // Asegúrate de que sea un array
+        this.productos = response.data.data || []; 
         console.log('Productos recibidos:', this.productos);
       } catch (error) {
         console.error('Error fetching products:', error);
@@ -76,7 +76,7 @@ export default {
    
     handleSearchQueryChange(newQuery) {
       this.searchQuery = newQuery;
-      this.currentPage = 1; // Reiniciar la página al hacer una nueva búsqueda
+      this.currentPage = 1;
       this.fetchProducts();
     }
   },

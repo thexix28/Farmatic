@@ -3,9 +3,9 @@ import {obtenerPedidos, crearPedido, cambiarEstado } from '../controllers/pedido
 import { admin, usuarioAutenticado } from '../middlewares/middlewares.js';
 
 const router = Router();
-router.get("/api/pedidos/:busqueda?", usuarioAutenticado, admin, obtenerPedidos);
-router.patch("/api/pedidos/:pk_pedido", usuarioAutenticado, admin, cambiarEstado)
-router.post("/api/pedidos/", usuarioAutenticado, crearPedido);
+router.get("/api/pedidos/:busqueda?",obtenerPedidos);
+router.patch("/api/pedidos/:pk_pedido",  cambiarEstado)
+router.post("/api/pedidos/", crearPedido);
 
 
 export default router 

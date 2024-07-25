@@ -73,7 +73,6 @@ export const autenticarUsuario = async (req, res)=>
             })
         }
         const usuario = rows[0];
-
         const token = jwt.sign({_id: usuario.pk_usuario}, "secret");
 
         //res.send(token);
@@ -82,7 +81,7 @@ export const autenticarUsuario = async (req, res)=>
             maxAge: 24 * 60 * 60 * 1000 // 1 dia
         });
 
-        res.json({mensaje : "success", token: token, pk_usuario: usuario.pk_usuario, datos_usuario : usuario});
+        res.json({mensaje : "success", token: token,  usuario : usuario});
     } 
     
     catch (error) 

@@ -9,6 +9,7 @@ import BusquedaResultado from '../components/busqueda/BusquedaResultado.vue'
 import PedidosVista from '../views/PedidosVista.vue'
 import AnadirProducto from '../views/AnadirProducto.vue'
 import Cart from '../views/CarroVista.vue'
+import Store from '../store';
 
 const routes =  [
   { path: '/', 
@@ -57,9 +58,24 @@ meta:{showNav:true,requiresAdmin: true},
       meta: { showNav: true }
   }
 ];
+
+
+
+
 const router = createRouter({
-    history: createWebHistory(),
-    routes
-  });
+  history: createWebHistory(),
+  routes
+});
+router.beforeEach((to, from, next) => {
+  const isAuthenticated = Store.getters['autenticacion/isAuthenticated'];
+  const isAdmin = Store.getters['autenticacion/isAdmin'];
+  
+  if (to.matched.some(record => record.meta.requiresAdmin)) {
+    if (!isAuthenticated || !isAdmin) {
+      return next('/'); 
+    }
+  }
+  next();
+});
 
 export default router;

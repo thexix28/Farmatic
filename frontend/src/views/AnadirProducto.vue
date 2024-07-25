@@ -1,5 +1,5 @@
 <template>
-  <div class="container mt-5">
+  <div class="container mt-5" v-if="isAdmin">
     <h3 class="my-4">Añadir Nuevo Producto</h3>
     <form @submit.prevent="handleSubmit">
       <div class="mb-3">
@@ -82,11 +82,15 @@
       <button type="submit" class="btn mt-3 btn-primary">Añadir Producto</button>
     </form>
   </div>
+  <div v-else>
+    <p>No tienes permiso para acceder a esta sección.</p>
+  </div>
 </template>
 
 <script>
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { mapGetters } from 'vuex';
 
 export default {
   name: 'AnadirProducto',
@@ -97,18 +101,25 @@ export default {
       productCategoria: '',
       productCantidad: '',
       productPrice: '',
-      productImage: null, // Usaremos null para almacenar el archivo de imagen
-      categorias: [], // Para almacenar las categorías obtenidas del backend
-      errors: {} // Objeto para almacenar errores
+      productImage: null,
+      categorias: [],
+      errors: {}
     };
   },
+  computed: {
+    ...mapGetters('autenticacion', ['isAdmin'])
+  },
   async created() {
-    // Obtener categorías al montar el componente
-    try {
-      const { data } = await axios.get('http://localhost:3000/api/productos/categorias');
-      this.categorias = data.data;
-    } catch (error) {
-      console.error('Error al obtener categorías:', error);
+    // Verifica si el usuario es administrador
+    if (!this.isAdmin) {
+      this.$router.push('/'); // Redirige si no es administrador
+    } else {
+      try {
+        const { data } = await axios.get('http://localhost:3000/api/productos/categorias');
+        this.categorias = data.data;
+      } catch (error) {
+        console.error('Error al obtener categorías:', error);
+      }
     }
   },
   methods: {
@@ -161,11 +172,11 @@ export default {
         formData.append('cantidad', this.productCantidad);
         formData.append('precio', this.productPrice);
         formData.append('imagen', this.productImage);
-
+        
         try {
           const response = await axios.post('http://localhost:3000/api/productos/crear_producto', formData, {
             headers: {
-              'Content-Type': 'multipart/form-data'
+              'Content-Type': 'multipart/form-data',
             }
           });
           if (response.status === 201) {
@@ -173,7 +184,7 @@ export default {
               icon: 'success',
               title: 'Producto añadido',
               text: 'El producto ha sido añadido con éxito.',
-            })
+            });
           }
         } catch (error) {
           Swal.fire({
@@ -181,9 +192,9 @@ export default {
             title: 'Error',
             text: error.response?.data?.msg || 'Ocurrió un error. Inténtelo más tarde.',
           });
+          console.log(error.response.data)
         }
 
-        // Limpiar los campos del formulario después de añadir el producto
         this.productName = '';
         this.productDescription = '';
         this.productCategoria = '';

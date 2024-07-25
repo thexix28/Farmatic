@@ -81,8 +81,8 @@ export default {
   methods: {
     ...mapActions('pedidos', ['fetchPedidos', 'toggleEstado']),
     filterPedidos() {
-      this.currentPage = 1; // Reiniciar la página al hacer una nueva búsqueda
-      this.fetchPedidos(this.searchQuery); // Llamar al backend con la consulta de búsqueda
+      this.currentPage = 1; 
+      this.fetchPedidos(this.searchQuery); 
     },
     changePage(page) {
       if (page > 0 && page <= this.totalPages) {
@@ -91,7 +91,7 @@ export default {
     }
   },
   created() {
-    this.fetchPedidos(); // Obtener pedidos al cargar el componente
+    this.fetchPedidos(); 
   }
 };
 </script>

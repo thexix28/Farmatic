@@ -28,7 +28,7 @@ const actions = {
     },
     async toggleEstado({ commit }, pedido) {
       try {
-        // Cambiar el estado a nivel de backend
+    
         const nuevoEstado = pedido.fk_estado === 1 ? 2 : 1;
         await axios.patch(`/api/pedidos/${pedido.pk_pedido}`, { estado: nuevoEstado });
         

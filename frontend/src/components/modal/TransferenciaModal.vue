@@ -42,7 +42,7 @@ export default {
   },
   computed: {
     ...mapGetters('carro', ['cartItems']),
-    ...mapGetters('autenticacion',['isAuthenticated']) // Asegúrate de que este getter está definido en tu store
+    ...mapGetters('autenticacion',['isAuthenticated']) 
   },
   methods: {
     ...mapActions('carro', ['clearCart']),
@@ -64,7 +64,7 @@ export default {
 
         try {
           const token = this.$store.state.autenticacion.token; 
-          console.log(token)// Asumiendo que tu token está almacenado en el estado auth
+          console.log(token)
           const response = await axios.post('http://localhost:3000/api/pedidos', {
             productos: this.cartItems,
             codigo_referencia: this.transferDigits,
@@ -76,7 +76,7 @@ export default {
             withCredentials: true
           });
 
-          // Mostrar alerta de éxito
+         
           Swal.fire({
             icon: 'success',
             title: 'Transferencia exitosa',
@@ -88,7 +88,7 @@ export default {
             }
           });
 
-          this.clearCart(); // Vaciar el carrito después de la compra
+          this.clearCart();
           this.closeModal();
         } catch (error) {
           Swal.fire({
@@ -116,5 +116,5 @@ export default {
 </script>
 
 <style scoped>
-/* Estilos opcionales para el modal */
+
 </style>

@@ -1,22 +1,18 @@
 <template>
   <nav v-if="$route.meta.showNav" class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid d-flex justify-content-between align-items-center">
-      <!-- Logo -->
       <router-link to="/">
         <img src="../../assets/logo.png" class="mx-4" alt="">
       </router-link>
-      <!-- Buscador centrado -->
       <form class="search-form mx-auto" style="width: 40%;" @submit.prevent="handleSearch">
         <input class="form-control ms-4 me-2" type="search" v-model="query" placeholder="Buscar" aria-label="Search">
         <button class="btn btn-outline-primary px-3" type="submit">
           <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
         </button>
       </form>
-      <!-- Toggler -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <!-- Elementos de la lista a la derecha -->
       <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
         <ul class="navbar-nav mb-lg-0">
           <li class="nav-item px-3">
@@ -24,7 +20,7 @@
               <font-awesome-icon icon="fa-solid fa-home" class="me-2" style="color: #73c2fb;" />Inicio
             </router-link>
           </li>
-          <li class="nav-item px-3" v-if="isAdmin">
+          <li class="nav-item px-3" v-if="isAuthenticated">
             <router-link to="/pedidos" class="nav-link active" aria-current="page">
               <font-awesome-icon icon="fa-solid fa-pen-to-square" class="me-2" style="color:#73c2fb" />Pedidos
             </router-link>
@@ -59,26 +55,16 @@ import Swal from 'sweetalert2';
 
 export default {
   name: 'NavBarGeneral',
-  props: {
-    showNav: {
-      type: Boolean,
-      default: true
-    }
-  },
   data() {
     return {
       query: '',
     };
   },
   computed: {
-    ...mapGetters('autenticacion',['isAuthenticated']),
-    isAdmin() {
-      // Aquí puedes añadir la lógica para comprobar si el usuario es administrador.
-      return true; // Cambia esto con la lógica real de comprobación
-    }
+    ...mapGetters('autenticacion', ['isAuthenticated', 'isAdmin']),
   },
   methods: {
-    ...mapActions('autenticacion',['logout']),
+    ...mapActions('autenticacion', ['logout']),
     handleSearch() {
       if (this.query.trim() !== '') {
         this.$router.push({ path: '/busqueda', query: { q: this.query } });

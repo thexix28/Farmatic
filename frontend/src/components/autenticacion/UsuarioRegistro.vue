@@ -106,7 +106,7 @@ export default {
           clave: this.clave
         });
         console.log(data)
-        // Mostrar SweetAlert y redirigir al home
+      
         Swal.fire({
           icon: 'success',
           title: 'Registro exitoso',

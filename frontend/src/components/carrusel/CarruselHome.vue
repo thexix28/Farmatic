@@ -1,4 +1,3 @@
-<!-- src/components/Carousel.vue -->
 <template>
   <div id="carouselExample" class="carousel my-3   slide mx-auto " data-bs-ride="carousel">
     <div class="carousel-inner">
@@ -45,6 +44,6 @@ export default {
 
 .carousel .carousel-control-prev-icon,
 .carousel .carousel-control-next-icon {
-  filter: invert(100%); /* Makes the icons a bit gray */
+  filter: invert(100%); 
 }
 </style>

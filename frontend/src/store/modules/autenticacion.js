@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const state = {
   token: localStorage.getItem('jwt') || null,
-  user: JSON.parse(localStorage.getItem('user')) || null
+  user: JSON.parse(localStorage.getItem('usuario')) || null
 };
 
 const mutations = {
@@ -11,22 +11,24 @@ const mutations = {
     localStorage.setItem('jwt', token);
   },
   SET_USER(state, user) {
+    console.log('Guardando usuario en el estado y localStorage:', user);
     state.user = user;
-    localStorage.setItem('user', JSON.stringify(user));
+    localStorage.setItem('usuario', JSON.stringify(user)); // Asegúrate de usar 'usuario'
   },
   CLEAR_AUTH_DATA(state) {
     state.token = null;
     state.user = null;
     localStorage.removeItem('jwt');
-    localStorage.removeItem('user');
+    localStorage.removeItem('usuario');
   }
 };
 
 const actions = {
   async initializeAuth({ commit }) {
     const token = localStorage.getItem('jwt');
-    const user = JSON.parse(localStorage.getItem('user'));
-    if (token) {
+    const user = JSON.parse(localStorage.getItem('usuario'));
+    console.log('Inicializando autenticación con token y usuario:', token, user);
+    if (token && user) {
       commit('SET_TOKEN', token);
       commit('SET_USER', user);
     }
@@ -40,9 +42,12 @@ const actions = {
       }, {
         withCredentials: true
       });
-      commit('SET_TOKEN', response.data.token);
-      commit('SET_USER', { pk_usuario: response.data.pk_usuario });
+      const { token, usuario } = response.data;
+      console.log('Datos recibidos del servidor:', response.data);
+      commit('SET_TOKEN', token);
+      commit('SET_USER', usuario); // Usamos 'usuario' para la consistencia
     } catch (error) {
+      console.error('Error en login:', error);
       throw new Error(error.response?.data?.mensaje || 'Error al iniciar sesión.');
     }
   },
@@ -65,6 +70,9 @@ const getters = {
   },
   getUser(state) {
     return state.user;
+  },
+  isAdmin(state) {
+    return state.user && state.user.fk_rol === 1;
   }
 };
 

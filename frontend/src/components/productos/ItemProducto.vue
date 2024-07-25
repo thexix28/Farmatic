@@ -1,11 +1,13 @@
 <template>
-  <div class="card">
+  <div class="card shadow p-3 mb-5  rounded">
     <router-link :to="{ name: 'DetalleProducto', params: { pk_producto: producto.pk_producto } }">
       <img :src="`http://localhost:3000/uploads/${producto.imagen}`" class="p-1 card-img-top" id="imagen" :alt="producto.nombre">
     </router-link>
       
     <div class="card-body text-center">
-      <h5 class="card-title">{{ producto.nombre }}</h5>
+      <div class="titulo">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+      </div>
       <p class="card-text">${{ producto.precio }}</p>
     
       <div v-if="showQuantityInput" class="mt-3">
@@ -25,7 +27,7 @@
 
 <script>
 import { mapActions, mapGetters } from 'vuex';
-import Swal from 'sweetalert2'; // Asegúrate de importar SweetAlert2
+import Swal from 'sweetalert2'; 
 
 export default {
   name: "ItemProducto",
@@ -54,7 +56,7 @@ export default {
       if (this.isAuthenticated) {
         this.toggleQuantityInput();
       } else {
-        // Mostrar alerta de error
+
         Swal.fire({
           title: '¡Error!',
           text: 'Debes iniciar sesión para añadir productos al carrito.',
@@ -71,7 +73,7 @@ export default {
       this.showQuantityInput = false;
       this.quantity = 1;
 
-      // Mostrar alerta de éxito
+ 
       Swal.fire({
         title: '¡Éxito!',
         text: 'Su producto se ha añadido con éxito.',
@@ -100,7 +102,16 @@ export default {
   padding: 0;
 }
 
-#imagen {
-  height: 200px;
+.titulo{
+  height: 50px;
+}
+
+
+.card-img-top {
+  max-width: 100%;  
+  max-height: 200px; 
+  display: block;    
+  margin: 0 auto;    
+  object-fit: contain; 
 }
 </style>

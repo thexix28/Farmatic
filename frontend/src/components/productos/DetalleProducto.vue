@@ -51,11 +51,11 @@ export default {
   methods: {
     ...mapActions('carro', ['addToCart']),
     async fetchProductDetails() {
-      const pk_producto = this.$route.params.pk_producto; // Get the product ID from the route
+      const pk_producto = this.$route.params.pk_producto; 
       try {
         const response = await axios.get(`http://localhost:3000/api/productos/${pk_producto}`);
-        console.log('Respuesta del servidor:', response.data); // Verifica la respuesta
-        this.producto = response.data.data; // Set the fetched product
+        console.log('Respuesta del servidor:', response.data); 
+        this.producto = response.data.data; 
         console.log('Producto recibido:', this.producto);
       } catch (error) {
         console.error('Error fetching product details:', error);
@@ -65,7 +65,7 @@ export default {
       if (this.isAuthenticated) {
         this.confirmAddToCart(this.producto, this.quantity);
       } else {
-        // Mostrar alerta de error
+   
         Swal.fire({
           title: '¡Error!',
           text: 'Debes iniciar sesión para añadir productos al carrito.',
@@ -78,7 +78,7 @@ export default {
       this.addToCart({ producto, quantity });
       this.quantity = 1;
 
-      // Mostrar alerta de éxito
+ 
       Swal.fire({
         title: '¡Éxito!',
         text: 'Su producto se ha añadido con éxito.',
