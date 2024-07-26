@@ -81,6 +81,11 @@
       </div>
       <button type="submit" class="btn mt-3 btn-primary">Añadir Producto</button>
     </form>
+
+    <!-- Notificaciones -->
+    <div v-if="notification.message" :class="['notification', notification.type]">
+      <p>{{ notification.message }}</p>
+    </div>
   </div>
   <div v-else>
     <p>No tienes permiso para acceder a esta sección.</p>
@@ -89,7 +94,6 @@
 
 <script>
 import axios from 'axios';
-import Swal from 'sweetalert2';
 import { mapGetters } from 'vuex';
 
 export default {
@@ -103,14 +107,17 @@ export default {
       productPrice: '',
       productImage: null,
       categorias: [],
-      errors: {}
+      errors: {},
+      notification: {
+        type: '',
+        message: ''
+      }
     };
   },
   computed: {
     ...mapGetters('autenticacion', ['isAdmin'])
   },
   async created() {
-    // Verifica si el usuario es administrador
     if (!this.isAdmin) {
       this.$router.push('/'); // Redirige si no es administrador
     } else {
@@ -118,7 +125,13 @@ export default {
         const { data } = await axios.get('http://localhost:3000/api/productos/categorias');
         this.categorias = data.data;
       } catch (error) {
-        console.error('Error al obtener categorías:', error);
+        this.notification = {
+          type: 'error',
+          message: 'Error al obtener categorías.'
+        };
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
       }
     }
   },
@@ -180,28 +193,36 @@ export default {
             }
           });
           if (response.status === 201) {
-            Swal.fire({
-              icon: 'success',
-              title: 'Producto añadido',
-              text: 'El producto ha sido añadido con éxito.',
-            });
+            this.notification = {
+              type: 'success',
+              message: 'Producto añadido exitosamente.'
+            };
           }
         } catch (error) {
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: error.response?.data?.msg || 'Ocurrió un error. Inténtelo más tarde.',
-          });
-          console.log(error.response.data)
+          this.notification = {
+            type: 'error',
+            message: error.response?.data?.msg || 'Ocurrió un error. Inténtelo más tarde.'
+          };
         }
 
+        // Limpiar campos después del envío
         this.productName = '';
         this.productDescription = '';
         this.productCategoria = '';
         this.productCantidad = '';
         this.productPrice = '';
         this.productImage = null;
+      } else {
+        this.notification = {
+          type: 'error',
+          message: 'Corrige los errores antes de enviar.'
+        };
       }
+
+      // Ocultar notificación después de 3 segundos
+      setTimeout(() => {
+        this.notification.message = '';
+      }, 3000);
     }
   }
 };
@@ -215,6 +236,22 @@ export default {
 #productDescription {
   resize: none;
   height: 100px;
+}
+
+.notification {
+  padding: 15px;
+  border-radius: 5px;
+  color: white;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1050;
+}
+.notification.success {
+  background-color: #28a745;
+}
+.notification.error {
+  background-color: #dc3545;
 }
 
 .text-danger {

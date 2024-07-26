@@ -26,12 +26,15 @@
         <div class="separador"></div>
       </div>
     </div>
+    <!-- Componente de notificación -->
+    <div v-if="notification.message" :class="['notification', notification.type]">
+      <p>{{ notification.message }}</p>
+    </div>
   </div>
 </template>
 
 <script>
 import axios from 'axios';
-import Swal from 'sweetalert2';
 import { mapActions, mapGetters } from 'vuex';
 
 export default {
@@ -39,7 +42,11 @@ export default {
   data() {
     return {
       producto: {}, // Inicializa como objeto vacío
-      quantity: 1
+      quantity: 1,
+      notification: {
+        type: '',
+        message: ''
+      }
     };
   },
   created() {
@@ -54,37 +61,40 @@ export default {
       const pk_producto = this.$route.params.pk_producto; 
       try {
         const response = await axios.get(`http://localhost:3000/api/productos/${pk_producto}`);
-        console.log('Respuesta del servidor:', response.data); 
         this.producto = response.data.data; 
-        console.log('Producto recibido:', this.producto);
       } catch (error) {
-        console.error('Error fetching product details:', error);
+        this.notification = {
+          type: 'error',
+          message: 'Error al cargar los detalles del producto.'
+        };
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
       }
     },
     handleAddToCart() {
       if (this.isAuthenticated) {
         this.confirmAddToCart(this.producto, this.quantity);
       } else {
-   
-        Swal.fire({
-          title: '¡Error!',
-          text: 'Debes iniciar sesión para añadir productos al carrito.',
-          icon: 'error',
-          confirmButtonText: 'Cerrar'
-        });
+        this.notification = {
+          type: 'error',
+          message: 'Debes iniciar sesión para añadir productos al carrito.'
+        };
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
       }
     },
     confirmAddToCart(producto, quantity) {
       this.addToCart({ producto, quantity });
       this.quantity = 1;
-
- 
-      Swal.fire({
-        title: '¡Éxito!',
-        text: 'Su producto se ha añadido con éxito.',
-        icon: 'success',
-        confirmButtonText: 'Cerrar'
-      });
+      this.notification = {
+        type: 'success',
+        message: 'Producto añadido al carrito exitosamente.'
+      };
+      setTimeout(() => {
+        this.notification.message = '';
+      }, 3000);
     },
     incrementQuantity() {
       this.quantity++;
@@ -124,5 +134,21 @@ img {
   width: 35px;
   padding: 0;
   height: 30px;
+}
+
+.notification {
+  padding: 15px;
+  border-radius: 5px;
+  color: white;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1050;
+}
+.notification.success {
+  background-color: #28a745;
+}
+.notification.error {
+  background-color: #dc3545;
 }
 </style>

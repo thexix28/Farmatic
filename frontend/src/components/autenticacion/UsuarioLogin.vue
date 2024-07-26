@@ -16,10 +16,15 @@
             <input v-model="clave" required type="password" class="form-control" id="clave" placeholder="Ingrese su contraseña">
           </div>
           <div class="form-group mt-4">
-            <p>¿No tienes cuenta? <router-link to="/registro">Registrate</router-link> </p>
+            <p>¿No tienes cuenta? <router-link to="/registro">Regístrate</router-link> </p>
           </div>
           <button type="submit" class="btn form-control mt-3 btn-primary">Iniciar Sesión</button>
         </form>
+        
+        <!-- Notificación -->
+        <div v-if="notification.message" :class="['notification', notification.type]">
+          <p>{{ notification.message }}</p>
+        </div>
       </div>
     </div>
   </div>
@@ -27,36 +32,65 @@
 
 <script>
 import { mapActions } from 'vuex';
-import Swal from 'sweetalert2';
 
 export default {
   data() {
     return {
       correo: '',
-      clave: ''
+      clave: '',
+      notification: {
+        type: '',
+        message: ''
+      }
     };
   },
   methods: {
-    ...mapActions('autenticacion',['login']),
+    ...mapActions('autenticacion', ['login']),
     async handleSubmit() {
       try {
         await this.login({ correo: this.correo, clave: this.clave });
-        console.log(this.correo, this.clave)
-        Swal.fire({
-          icon: 'success',
-          title: 'Inicio de sesión exitoso',
-          showConfirmButton: false,
-          timer: 1500
-        });
-        this.$router.push('/');
+        this.notification = {
+          type: 'success',
+          message: 'Inicio de sesión exitoso.'
+        };
+        // Redirigir después de un corto período de tiempo
+        setTimeout(() => {
+          this.$router.push('/');
+        }, 1500);
+        // Ocultar notificación después de 3 segundos
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
       } catch (error) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message
-        });
+        console.error('Error during login:', error.response ? error.response.data : error.message);
+        this.notification = {
+          type: 'error',
+          message: error.response?.data?.mensaje || 'Error en el inicio de sesión. Inténtelo más tarde.'
+        };
+        // Ocultar notificación después de 3 segundos
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
       }
     }
   }
 };
 </script>
+
+<style scoped>
+.notification {
+  padding: 15px;
+  border-radius: 5px;
+  color: white;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1050;
+}
+.notification.success {
+  background-color: #28a745;
+}
+.notification.error {
+  background-color: #dc3545;
+}
+</style>

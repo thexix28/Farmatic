@@ -37,8 +37,7 @@
           <div class="col-lg-3  mb-md-0"></div>
           <div class="col-lg-4 mb-4 mb-md-0">
             <h5 class="text-uppercase">Nos ubicamos en:</h5>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15695.18182375947!2d-66.841885!3d10.4377998!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2af7c510627903%3A0xf2cdcf47bfac6780!2sUniversidad%20Nueva%20Esparta!5e0!3m2!1ses-419!2sve!4v1720547480659!5m2!1ses-419!2sve" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4446.116136940848!2d-66.83771975276139!3d10.493608313400001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2a59b592dbc231%3A0xff82b8b62b74da19!2sC.%20C.%20Millennium!5e0!3m2!1ses-419!2sve!4v1721925472585!5m2!1ses-419!2sve" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           
         </div>

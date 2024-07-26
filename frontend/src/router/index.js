@@ -43,7 +43,7 @@ const routes =  [
     path: '/pedidos',
     name: 'PedidosVista',
     component: PedidosVista,
-meta:{showNav:true,requiresAdmin: true},
+meta:{showNav:true,requiresAuth: true},
   },
   {
     path: '/nuevo-producto',
@@ -66,15 +66,26 @@ const router = createRouter({
   history: createWebHistory(),
   routes
 });
+
+
 router.beforeEach((to, from, next) => {
   const isAuthenticated = Store.getters['autenticacion/isAuthenticated'];
   const isAdmin = Store.getters['autenticacion/isAdmin'];
-  
+
+
+  if (to.matched.some(record => record.meta.requiresAuth)) {
+    if (!isAuthenticated) {
+      return next('/'); 
+    }
+  }
+
+
   if (to.matched.some(record => record.meta.requiresAdmin)) {
     if (!isAuthenticated || !isAdmin) {
       return next('/'); 
     }
   }
+
   next();
 });
 

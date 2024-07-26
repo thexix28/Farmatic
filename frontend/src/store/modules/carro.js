@@ -26,6 +26,20 @@ const mutations = {
       state.cart[userId] = [];
       localStorage.setItem('cart', JSON.stringify(state.cart));
     }
+  },
+  INCREMENT_QUANTITY(state, { userId, productId }) {
+    const item = state.cart[userId]?.find(item => item.pk_producto === productId);
+    if (item) {
+      item.quantity += 1;
+      localStorage.setItem('cart', JSON.stringify(state.cart));
+    }
+  },
+  DECREMENT_QUANTITY(state, { userId, productId }) {
+    const item = state.cart[userId]?.find(item => item.pk_producto === productId);
+    if (item && item.quantity > 1) {
+      item.quantity -= 1;
+      localStorage.setItem('cart', JSON.stringify(state.cart));
+    }
   }
 };
 
@@ -41,6 +55,14 @@ const actions = {
   clearCart({ commit, rootState }) {
     const userId = rootState.autenticacion.user.pk_usuario;
     commit('CLEAR_CART', userId);
+  },
+  incrementQuantity({ commit, rootState }, productId) {
+    const userId = rootState.autenticacion.user.pk_usuario;
+    commit('INCREMENT_QUANTITY', { userId, productId });
+  },
+  decrementQuantity({ commit, rootState }, productId) {
+    const userId = rootState.autenticacion.user.pk_usuario;
+    commit('DECREMENT_QUANTITY', { userId, productId });
   }
 };
 

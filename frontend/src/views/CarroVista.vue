@@ -7,22 +7,29 @@
     <div v-else class="row">
       <div class="col-md-8">
         <div v-for="item in cartItems" :key="item.pk_producto" class="cart-item mb-3 p-2 d-flex align-items-center">
-          <img :src="`http://localhost:3000/uploads/${item.imagen}`" :alt=item.nombre class="product-image" />
+          <img :src="`http://localhost:3000/uploads/${item.imagen}`" :alt="item.nombre" class="product-image" />
           <div class="product-details d-flex align-items-center justify-content-between flex-grow-1 mx-3">
             <div>
               <h5 class="product-name mx-2 my-2">{{ item.nombre }}</h5>
               <p class="product-price mx-2 my-2">Precio: ${{ item.precio }}</p>
-              <p class="product-quantity mx-2 my-2">Cantidad: {{ item.quantity }}</p>
             </div>
-            <button class="btn btn-danger mx-2 my-0" @click="confirmRemoveFromCart(item.pk_producto)">
+            <div class="d-flex align-items-center mx-2 my-2">
+              <button class="btn bg-primary mx-2 rounded-circle" type="button" @click="decrementQuantity(item.pk_producto)">
+                <font-awesome-icon icon="fa-solid fa-minus" style="color:#fff" />
+              </button>
+              <input type="number" class="border rounded input-numero border-dark-subtle" :value="item.quantity" readonly>
+              <button class="btn bg-primary mx-2 rounded-circle" type="button" @click="incrementQuantity(item.pk_producto)">
+                <font-awesome-icon icon="fa-solid fa-plus" style="color:#fff" />
+              </button>
+            </div>
+            <button class="btn btn-danger mx-2 my-0" @click="removeFromCart(item.pk_producto)">
               <font-awesome-icon icon="fa-solid fa-trash" />
             </button>
           </div>
         </div>
       </div>
       <div class="col-md-4">
-      
-        <TransferenciaModal ref="transferenciaModal"  />
+        <TransferenciaModal ref="transferenciaModal" />
         <div class="card p-3">
           <h3 class="my-2">Tu Pedido</h3>
           <h4 class="my-2">Total: ${{ cartTotal }}</h4>
@@ -30,48 +37,56 @@
         </div>
       </div>
     </div>
+    <!-- Componente de notificación -->
+    <div v-if="notification.message" :class="['notification', notification.type]">
+      <p>{{ notification.message }}</p>
+    </div>
   </div>
 </template>
 
 <script>
 import { mapGetters, mapActions } from 'vuex';
-import Swal from 'sweetalert2';
-
-
 import TransferenciaModal from '../components/modal/TransferenciaModal.vue';
 
 export default {
   components: {
-
     TransferenciaModal
   },
   computed: {
     ...mapGetters('carro', ['cartItems', 'cartTotal'])
   },
+  data() {
+    return {
+      notification: {
+        type: '',
+        message: ''
+      }
+    };
+  },
   methods: {
-    ...mapActions('carro', ['removeFromCart', 'clearCart']),
-    
-    confirmRemoveFromCart(itemId) {
-  Swal.fire({
-    title: '¿Estás seguro?',
-    text: "¿Quieres eliminar este producto del carrito?",
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, eliminar',
-    cancelButtonText: 'Cancelar'
-  }).then((result) => {
-    if (result.isConfirmed) {
-      this.removeFromCart(itemId);
-      Swal.fire({
-        title: 'Eliminado',
-        text: 'El producto ha sido eliminado del carrito.',
-        icon: 'success',
-        timer: 2000,
-        showConfirmButton: false
-      });
+    ...mapActions('carro', ['removeFromCart', 'incrementQuantity', 'decrementQuantity']),
+    async removeFromCart(itemId) {
+      try {
+        await this.$store.dispatch('carro/removeFromCart', itemId);
+        this.notification = {
+          type: 'success',
+          message: 'El producto ha sido eliminado del carrito.'
+        };
+        // Ocultar notificación después de 3 segundos
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
+      } catch (error) {
+        this.notification = {
+          type: 'error',
+          message: 'Error al eliminar el producto. Inténtalo de nuevo más tarde.'
+        };
+        // Ocultar notificación después de 3 segundos
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
+      }
     }
-  });
-}
   }
 }
 </script>
@@ -102,11 +117,34 @@ export default {
   align-content: center;
 }
 
-.product-name, .product-price, .product-quantity {
+.product-name, .product-price {
   margin-right: 10px;
+}
+
+.input-numero {
+  width: 50px;
+  text-align: center;
 }
 
 .card {
   margin-bottom: 20px;
+}
+
+.notification {
+  padding: 15px;
+  border-radius: 5px;
+  color: white;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1050;
+}
+
+.notification.success {
+  background-color: #28a745;
+}
+
+.notification.error {
+  background-color: #dc3545;
 }
 </style>

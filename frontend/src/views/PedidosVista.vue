@@ -30,7 +30,7 @@
             <td>{{ pedido.monto }}</td>
             <td>{{ pedido.fecha }}</td>
             <td>
-              <div class="form-check form-switch">
+              <div v-if="isAdmin" class="form-check form-switch">
                 <input 
                   class="form-check-input" 
                   type="checkbox" 
@@ -42,6 +42,9 @@
                   {{ pedido.fk_estado === 2 ? 'Entregado' : 'Pendiente' }}
                 </label>
               </div>
+              <div v-else>
+                {{ pedido.fk_estado === 2 ? 'Entregado' : 'Pendiente' }}
+              </div>
             </td>
           </tr>
         </tbody>
@@ -52,7 +55,7 @@
 </template>
 
 <script>
-import { mapState, mapActions } from 'vuex';
+import { mapState, mapGetters, mapActions } from 'vuex';
 import PaginacionGeneral from '../components/general/PaginacionGeneral.vue';
 
 export default {
@@ -69,6 +72,7 @@ export default {
   },
   computed: {
     ...mapState('pedidos', ['pedidos']),
+    ...mapGetters('autenticacion', ['isAdmin']),
     totalPages() {
       return Math.ceil(this.pedidos.length / this.itemsPerPage);
     },
@@ -101,24 +105,9 @@ export default {
   display: flex;
 }
 
-.search-form input {
-  flex: 1;
-  margin-right: 10px;
-}
-
-.page-link {
-  cursor: pointer;
-}
-
-.page-item.active .page-link {
-  background-color: #007bff;
-  border-color: #007bff;
-  color: white;
-}
-
-.page-item.disabled .page-link {
-  pointer-events: none;
-  background-color: #f8f9fa;
-  color: #6c757d;
+@media (max-width: 700px) {
+  .search-form {
+    display: none;
+  }
 }
 </style>

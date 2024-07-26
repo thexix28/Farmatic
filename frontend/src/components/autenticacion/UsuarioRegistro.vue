@@ -49,12 +49,15 @@
         </form>
       </div>
     </div>
+    <!-- Componente de notificación -->
+    <div v-if="notification.message" :class="['notification', notification.type]">
+      <p>{{ notification.message }}</p>
+    </div>
   </div>
 </template>
 
 <script>
 import axios from 'axios';
-import Swal from 'sweetalert2';
 
 export default {
   data() {
@@ -63,7 +66,11 @@ export default {
       apellido: '',
       correo: '',
       clave: '',
-      errores: {}
+      errores: {},
+      notification: {
+        type: '',
+        message: ''
+      }
     };
   },
   methods: {
@@ -99,27 +106,40 @@ export default {
       if (!valido) return;
 
       try {
-        const { data } = await axios.post('http://localhost:3000/api/usuarios', {
+        await axios.post('http://localhost:3000/api/usuarios', {
           nombre: this.nombre,
           apellido: this.apellido,
           correo: this.correo,
           clave: this.clave
         });
-        console.log(data)
-      
-        Swal.fire({
-          icon: 'success',
-          title: 'Registro exitoso',
-          text: 'Tu cuenta ha sido creada exitosamente.',
-        }).then(() => {
+
+        this.notification = {
+          type: 'success',
+          message: 'Tu cuenta ha sido creada exitosamente.'
+        };
+
+        // Redirigir después de un corto período de tiempo
+        setTimeout(() => {
           this.$router.push('/login');
-        });
+        }, 2000);
+
+        // Ocultar notificación después de 3 segundos
+        setTimeout(() => {
+          this.notification.message = '';
+        }, 3000);
 
       } catch (error) {
         if (error.response && error.response.status === 400) {
           this.errores.correo = 'El correo ya está en uso, elija otro.';
         } else {
-          this.errores.generico = 'Error en el registro: ' + (error.response?.data?.mensaje || 'Ocurrió un error, inténtelo más tarde.');
+          this.notification = {
+            type: 'error',
+            message: 'Error en el registro: ' + (error.response?.data?.mensaje || 'Ocurrió un error, inténtelo más tarde.')
+          };
+          // Ocultar notificación después de 3 segundos
+          setTimeout(() => {
+            this.notification.message = '';
+          }, 3000);
         }
       }
     },
@@ -132,6 +152,21 @@ export default {
 </script>
 
 <style scoped>
+.notification {
+  padding: 15px;
+  border-radius: 5px;
+  color: white;
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1050;
+}
+.notification.success {
+  background-color: #28a745;
+}
+.notification.error {
+  background-color: #dc3545;
+}
 .text-danger {
   color: red;
 }
