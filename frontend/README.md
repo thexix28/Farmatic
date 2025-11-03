@@ -1,4 +1,4 @@
-# farmatic-frontend
+Este es un proyecto realizado en la Universidad Nueva Esparta que intenta simular a un Ecommerce de una farmacia. Realizado en julio del 2024 con tecnologias como Vue y Nodejs
 
 ## Project setup
 ```

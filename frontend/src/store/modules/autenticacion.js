@@ -13,7 +13,7 @@ const mutations = {
   SET_USER(state, user) {
     console.log('Guardando usuario en el estado y localStorage:', user);
     state.user = user;
-    localStorage.setItem('usuario', JSON.stringify(user)); // Asegúrate de usar 'usuario'
+    localStorage.setItem('usuario', JSON.stringify(user))
   },
   CLEAR_AUTH_DATA(state) {
     state.token = null;
@@ -66,7 +66,7 @@ const actions = {
 
 const getters = {
   isAuthenticated(state) {
-    return !!state.token;
+    return !!state.token; 
   },
   getUser(state) {
     return state.user;

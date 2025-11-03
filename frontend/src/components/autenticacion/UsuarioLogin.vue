@@ -53,11 +53,11 @@ export default {
           type: 'success',
           message: 'Inicio de sesión exitoso.'
         };
-        // Redirigir después de un corto período de tiempo
+   
         setTimeout(() => {
           this.$router.push('/');
         }, 1500);
-        // Ocultar notificación después de 3 segundos
+
         setTimeout(() => {
           this.notification.message = '';
         }, 3000);
@@ -67,7 +67,7 @@ export default {
           type: 'error',
           message: error.response?.data?.mensaje || 'Error en el inicio de sesión. Inténtelo más tarde.'
         };
-        // Ocultar notificación después de 3 segundos
+
         setTimeout(() => {
           this.notification.message = '';
         }, 3000);

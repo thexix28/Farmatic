@@ -76,10 +76,6 @@ INSERT INTO categorias (categoria) VALUES('Higiene Personal'), ('Medicamentos'),
 INSERT INTO roles (rol) VALUES ('Administrador'), ('Cliente');
 INSERT INTO estados (estado) VALUES ('Pendiente'), ('Entregado');
 
-/*INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen, descripcion) VALUES ("Atamel", 10, 5.99, 2, 'ProductoCarrusel3.png', 'atamel 12 tabletas 10mg');
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen, descripcion) VALUES ("Chocolate", 50, 1.99, 3, 'productoCarrusel1.jpg', 'Chocolate savoy grande 10g');*/
-/*INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Coca-cola", 25, 2.99, 4);
-INSERT INTO productos (nombre, cantidad, precio, fk_categoria, imagen) VALUES ("Pasta Colgate", 15, 3.25, 1);*/
 
 
 
